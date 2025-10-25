@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transformations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .transform-box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            color: white;
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+            line-height: 100px;
+            transition: transform 0.3s ease;
+        }
+
+        .transform-box:hover {
+            transform: scale(1.2);
+        }
+
+        /* Translate */
+        .translate-x {
+            transform: translateX(50px);
+        }
+
+        .translate-y {
+            transform: translateY(30px);
+        }
+
+        .translate-xy {
+            transform: translate(20px, 40px);
+        }
+
+        /* Rotate */
+        .rotate-45 {
+            transform: rotate(45deg);
+        }
+
+        .rotate-neg-30 {
+            transform: rotate(-30deg);
+        }
+
+        /* Scale */
+        .scale-up {
+            transform: scale(1.5);
+        }
+
+        .scale-down {
+            transform: scale(0.8);
+        }
+
+        .scale-xy {
+            transform: scale(1.2, 0.8);
+        }
+
+        /* Skew */
+        .skew-x {
+            transform: skewX(20deg);
+        }
+
+        .skew-y {
+            transform: skewY(15deg);
+        }
+
+        .skew-xy {
+            transform: skew(10deg, 5deg);
+        }
+
+        /* Multiple transforms */
+        .multiple-transforms {
+            transform: translate(50px, 20px) rotate(45deg) scale(1.2);
+        }
+
+        /* Transform origin */
+        .origin-center {
+            transform: rotate(45deg);
+            transform-origin: center;
+        }
+
+        .origin-top-left {
+            transform: rotate(45deg);
+            transform-origin: top left;
+        }
+
+        .origin-bottom-right {
+            transform: rotate(45deg);
+            transform-origin: bottom right;
+        }
+
+        /* 3D Transforms */
+        .perspective-container {
+            perspective: 1000px;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        .rotate-x {
+            transform: rotateX(45deg);
+        }
+
+        .rotate-y {
+            transform: rotateY(45deg);
+        }
+
+        .rotate-z {
+            transform: rotateZ(45deg);
+        }
+
+        .translate-z {
+            transform: translateZ(50px);
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Transformations</h1>
+
+    <h2>Translate</h2>
+    <div class="transform-box translate-x">Translate X</div>
+    <div class="transform-box translate-y">Translate Y</div>
+    <div class="transform-box translate-xy">Translate XY</div>
+
+    <h2>Rotate</h2>
+    <div class="transform-box rotate-45">Rotate 45°</div>
+    <div class="transform-box rotate-neg-30">Rotate -30°</div>
+
+    <h2>Scale</h2>
+    <div class="transform-box scale-up">Scale Up</div>
+    <div class="transform-box scale-down">Scale Down</div>
+    <div class="transform-box scale-xy">Scale XY</div>
+
+    <h2>Skew</h2>
+    <div class="transform-box skew-x">Skew X</div>
+    <div class="transform-box skew-y">Skew Y</div>
+    <div class="transform-box skew-xy">Skew XY</div>
+
+    <h2>Multiple Transforms</h2>
+    <div class="transform-box multiple-transforms">Multiple</div>
+
+    <h2>Transform Origin</h2>
+    <div class="transform-box origin-center">Origin Center</div>
+    <div class="transform-box origin-top-left">Origin Top-Left</div>
+    <div class="transform-box origin-bottom-right">Origin Bottom-Right</div>
+
+    <h2>3D Transforms</h2>
+    <div class="perspective-container">
+        <div class="transform-box rotate-x">Rotate X</div>
+    </div>
+    <div class="perspective-container">
+        <div class="transform-box rotate-y">Rotate Y</div>
+    </div>
+    <div class="perspective-container">
+        <div class="transform-box rotate-z">Rotate Z</div>
+    </div>
+    <div class="perspective-container">
+        <div class="transform-box translate-z">Translate Z</div>
+    </div>
+
+    <p><a href="cssBasics.html">Back to CSS Basics</a></p>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Semantic Elements</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; line-height: 1.6; }
+        header { background: #2c3e50; color: white; padding: 20px; text-align: center; }
+        nav { background: #34495e; padding: 10px; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+        nav a { color: white; text-decoration: none; padding: 10px 20px; }
+        nav a:hover { background: #2980b9; }
+        main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        article { background: #f8f9fa; margin: 20px 0; padding: 15px; border-radius: 5px; }
+        aside { background: #ecf0f1; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+        .semantic-demo { background: #e8f5e8; border: 2px solid #4caf50; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .code-example { background: #f8f9fa; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML Semantic Elements</h1>
+        <p>Semantic elements clearly describe their meaning to both browsers and developers</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#elements">Elements</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#examples">Examples</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="introduction">
+            <h2>What are Semantic Elements?</h2>
+            <p>Semantic elements clearly describe their meaning to both the browser and the developer. Unlike generic elements like <code><div></code> and <code><span></code>, semantic elements provide context about the content they contain.</p>
+
+            <div class="semantic-demo">
+                <h3>Before Semantic HTML (using divs)</h3>
+                <div class="code-example">
+<div id="header">Site Title</div><br>
+<div id="nav">Navigation</div><br>
+<div id="main">Main content</div><br>
+<div id="footer">Footer</div>
+                </div>
+            </div>
+
+            <div class="semantic-demo">
+                <h3>After Semantic HTML</h3>
+                <div class="code-example">
+<header>Site Title</header><br>
+<nav>Navigation</nav><br>
+<main>Main content</main><br>
+<footer>Footer</footer>
+                </div>
+            </div>
+        </section>
+
+        <section id="elements">
+            <h2>Common Semantic Elements</h2>
+
+            <article>
+                <h3><header></h3>
+                <p>Represents introductory content or navigational links. Can contain headings, logos, search forms, etc.</p>
+                <p><strong>Usage:</strong> Site header, article header, section header</p>
+            </article>
+
+            <article>
+                <h3><nav></h3>
+                <p>Defines navigation links. Should contain major navigation blocks.</p>
+                <p><strong>Usage:</strong> Main navigation menu, breadcrumbs, pagination</p>
+            </article>
+
+            <article>
+                <h3><main></h3>
+                <p>Represents the main content of the document. Should be unique to the page.</p>
+                <p><strong>Usage:</strong> Primary content area of the page</p>
+            </article>
+
+            <article>
+                <h3><section></h3>
+                <p>Defines sections in a document, such as chapters, tabs, or other grouped content.</p>
+                <p><strong>Usage:</strong> Group related content together</p>
+            </article>
+
+            <article>
+                <h3><article></h3>
+                <p>Represents self-contained content that could be distributed independently.</p>
+                <p><strong>Usage:</strong> Blog posts, news articles, forum posts</p>
+            </article>
+
+            <article>
+                <h3><aside></h3>
+                <p>Represents content indirectly related to the main content.</p>
+                <p><strong>Usage:</strong> Sidebars, pull quotes, advertisements</p>
+            </article>
+
+            <article>
+                <h3><footer></h3>
+                <p>Represents footer content for its nearest sectioning ancestor.</p>
+                <p><strong>Usage:</strong> Site footer, article footer, section footer</p>
+            </article>
+
+            <article>
+                <h3><figure> and <figcaption></h3>
+                <p><figure> represents self-contained content, <figcaption> provides caption.</p>
+                <p><strong>Usage:</strong> Images, diagrams, code snippets with captions</p>
+            </article>
+
+            <article>
+                <h3><time></h3>
+                <p>Represents a specific period in time or a time-based range.</p>
+                <p><strong>Usage:</strong> Dates, times, durations</p>
+            </article>
+
+            <article>
+                <h3><mark></h3>
+                <p>Represents text that is marked or highlighted for reference.</p>
+                <p><strong>Usage:</strong> Highlighted text, search results</p>
+            </article>
+        </section>
+
+        <section id="benefits">
+            <h2>Benefits of Semantic HTML</h2>
+
+            <div class="semantic-demo">
+                <h3>Accessibility</h3>
+                <p>Screen readers and other assistive technologies can better understand the page structure and navigate content more effectively.</p>
+            </div>
+
+            <div class="semantic-demo">
+                <h3>SEO (Search Engine Optimization)</h3>
+                <p>Search engines can better understand the content and context of your page, potentially improving search rankings.</p>
+            </div>
+
+            <div class="semantic-demo">
+                <h3>Code Readability</h3>
+                <p>Semantic elements make the code more readable and maintainable for developers.</p>
+            </div>
+
+            <div class="semantic-demo">
+                <h3>Future-Proofing</h3>
+                <p>Semantic HTML is more likely to work with future technologies and standards.</p>
+            </div>
+        </section>
+
+        <section id="examples">
+            <h2>Complete Page Example</h2>
+            <p>This page itself is an example of semantic HTML structure!</p>
+
+            <aside>
+                <h3>Quick Tips</h3>
+                <ul>
+                    <li>Use semantic elements instead of generic divs when possible</li>
+                    <li>Don't use semantic elements just for styling - use them for meaning</li>
+                    <li>Each page should have only one <main> element</li>
+                    <li><article> elements should make sense when taken out of context</li>
+                </ul>
+            </aside>
+
+            <article>
+                <h3>Sample Article</h3>
+                <p>This is a sample article demonstrating semantic structure. Articles are self-contained pieces of content.</p>
+                <p><time datetime="2024-01-15">Published on January 15, 2024</time></p>
+                <p>Notice how the <mark>time element</mark> provides machine-readable date information.</p>
+            </article>
+
+            <figure>
+                <img src="https://picsum.photos/400/200?random=1" alt="Sample image" width="400" height="200">
+                <figcaption>This is a sample image with a semantic figure caption.</figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML Semantic Elements Tutorial. Built with semantic HTML!</p>
+    </footer>
+</body>
+</html>

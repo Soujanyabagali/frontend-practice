@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Images and Multimedia Practice</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .image-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        img { border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        video { border-radius: 8px; }
+        .responsive-img { max-width: 100%; height: auto; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 20px; }
+        .gallery-item { flex: 1 1 300px; }
+    </style>
+</head>
+<body>
+    <h1>Images and Multimedia Practice</h1>
+
+    <div class="image-section">
+        <h2>Basic Image Tags</h2>
+        <p>Images are embedded using the <img> tag with src attribute pointing to the image source.</p>
+
+        <h3>Nature Image</h3>
+        <img src="https://shorturl.at/DwK6M" height="200" width="400" alt="Beautiful nature scenery">
+
+        <h3>Love Image</h3>
+        <img src="https://shorturl.at/mXpNG" height="200" width="300" alt="Love themed image">
+    </div>
+
+    <div class="image-section">
+        <h2>Image Attributes</h2>
+        <ul>
+            <li><strong>src:</strong> Source URL of the image</li>
+            <li><strong>alt:</strong> Alternative text for accessibility</li>
+            <li><strong>width/height:</strong> Dimensions in pixels</li>
+            <li><strong>title:</strong> Tooltip text on hover</li>
+            <li><strong>loading:</strong> Lazy loading (lazy/eager)</li>
+        </ul>
+
+        <img src="https://picsum.photos/300/200?random=1" alt="Random image" title="Hover to see tooltip" width="300" height="200">
+    </div>
+
+    <div class="image-section">
+        <h2>Responsive Images</h2>
+        <p>Images that scale with the container size:</p>
+        <img src="https://picsum.photos/600/400?random=2" alt="Responsive image" class="responsive-img">
+    </div>
+
+    <div class="image-section">
+        <h2>Image Gallery</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://picsum.photos/300/200?random=3" alt="Gallery image 1" class="responsive-img">
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/300/200?random=4" alt="Gallery image 2" class="responsive-img">
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/300/200?random=5" alt="Gallery image 3" class="responsive-img">
+            </div>
+        </div>
+    </div>
+
+    <div class="image-section">
+        <h2>Video Element</h2>
+        <p>HTML5 video tag for embedding videos:</p>
+
+        <video src="random.mp4" height="200" width="400" controls loop muted>
+            Your browser does not support the video tag.
+        </video>
+
+        <h3>Video Attributes</h3>
+        <ul>
+            <li><strong>controls:</strong> Shows play/pause/volume controls</li>
+            <li><strong>autoplay:</strong> Starts playing automatically</li>
+            <li><strong>loop:</strong> Repeats the video</li>
+            <li><strong>muted:</strong> Starts muted</li>
+            <li><strong>poster:</strong> Thumbnail image before play</li>
+        </ul>
+    </div>
+
+    <div class="image-section">
+        <h2>Audio Element</h2>
+        <p>HTML5 audio tag for embedding audio files:</p>
+
+        <audio controls>
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+
+        <h3>Audio Attributes</h3>
+        <ul>
+            <li><strong>controls:</strong> Shows audio controls</li>
+            <li><strong>autoplay:</strong> Auto-play (usually blocked by browsers)</li>
+            <li><strong>loop:</strong> Repeat playback</li>
+            <li><strong>preload:</strong> How to load audio (none/metadata/auto)</li>
+        </ul>
+    </div>
+
+    <div class="image-section">
+        <h2>Figure and Figcaption</h2>
+        <p>Semantic way to associate images with captions:</p>
+
+        <figure>
+            <img src="https://picsum.photos/400/300?random=6" alt="Sample image" width="400" height="300">
+            <figcaption>This is a sample image with a descriptive caption.</figcaption>
+        </figure>
+    </div>
+</body>
+</html>

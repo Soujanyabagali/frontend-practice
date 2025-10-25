@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Objects and JSON</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .demo-section {
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input, textarea {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            font-family: monospace;
+        }
+        .result {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .object-display {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .json-display {
+            background-color: #d1ecf1;
+            border: 1px solid #17a2b8;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Objects and JSON</h1>
+
+    <h2>Creating Objects</h2>
+    <div class="code-block">
+// Object literal
+let person = {
+    name: "John",
+    age: 30,
+    city: "New York"
+};
+
+// Constructor
+let car = new Object();
+car.make = "Toyota";
+car.model = "Camry";
+
+// Object.create()
+let animal = Object.create(null);
+animal.type = "mammal";
+    </div>
+
+    <h2>Accessing Properties</h2>
+    <div class="code-block">
+// Dot notation
+let name = person.name;
+
+// Bracket notation
+let age = person["age"];
+
+// Dynamic property access
+let property = "city";
+let city = person[property];
+    </div>
+
+    <h2>Object Methods</h2>
+    <div class="code-block">
+// Adding/modifying properties
+person.email = "john@example.com";
+person.age = 31;
+
+// Deleting properties
+delete person.city;
+
+// Checking properties
+person.hasOwnProperty("name");  // true
+"name" in person;               // true
+
+// Getting keys/values
+Object.keys(person);            // ["name", "age", "email"]
+Object.values(person);           // ["John", 31, "john@example.com"]
+Object.entries(person);          // [["name", "John"], ["age", 31], ...]
+    </div>
+
+    <div class="demo-section">
+        <h3>Object Creation and Manipulation</h3>
+        <input type="text" id="propName" placeholder="Property name">
+        <input type="text" id="propValue" placeholder="Property value">
+        <button onclick="addProperty()">Add Property</button>
+        <button onclick="deleteProperty()">Delete Property</button>
+        <button onclick="showKeys()">Show Keys</button>
+        <button onclick="showValues()">Show Values</button>
+        <div id="objectDisplay" class="object-display">{"name": "John", "age": 30}</div>
+        <div id="objectResult" class="result"></div>
+    </div>
+
+    <h2>JSON (JavaScript Object Notation)</h2>
+    <div class="code-block">
+// Converting to JSON
+let jsonString = JSON.stringify(person);
+
+// Parsing JSON
+let parsedObject = JSON.parse(jsonString);
+
+// JSON methods
+JSON.stringify(obj, replacer, space);
+JSON.parse(text, reviver);
+    </div>
+
+    <div class="demo-section">
+        <h3>JSON Conversion</h3>
+        <textarea id="jsonInput">{"name": "Alice", "age": 25, "city": "Boston"}</textarea>
+        <button onclick="parseJSON()">Parse JSON</button>
+        <button onclick="stringifyObject()">Stringify Object</button>
+        <button onclick="formatJSON()">Format JSON</button>
+        <div id="jsonDisplay" class="json-display"></div>
+        <div id="jsonResult" class="result"></div>
+    </div>
+
+    <h2>Advanced Object Concepts</h2>
+    <div class="code-block">
+// Object destructuring
+let {name, age} = person;
+
+// Spread operator
+let newPerson = {...person, email: "new@example.com"};
+
+// Object.freeze() - makes object immutable
+let frozen = Object.freeze({a: 1, b: 2});
+
+// Object.seal() - prevents adding/removing properties
+let sealed = Object.seal({a: 1, b: 2});
+
+// Prototypes
+function Person(name) {
+    this.name = name;
+}
+Person.prototype.greet = function() {
+    return `Hello, ${this.name}`;
+};
+    </div>
+
+    <div class="demo-section">
+        <h3>Advanced Object Features</h3>
+        <button onclick="destructureDemo()">Destructuring</button>
+        <button onclick="spreadDemo()">Spread Operator</button>
+        <button onclick="freezeDemo()">Freeze Object</button>
+        <button onclick="prototypeDemo()">Prototype</button>
+        <div id="advancedResult" class="result"></div>
+    </div>
+
+    <h2>Working with Nested Objects</h2>
+    <div class="code-block">
+// Nested object
+let company = {
+    name: "Tech Corp",
+    address: {
+        street: "123 Main St",
+        city: "New York",
+        zip: "10001"
+    },
+    employees: [
+        {name: "John", role: "Developer"},
+        {name: "Jane", role: "Designer"}
+    ]
+};
+
+// Accessing nested properties
+company.address.city;           // "New York"
+company.employees[0].name;      // "John"
+    </div>
+
+    <div class="demo-section">
+        <h3>Nested Objects Demo</h3>
+        <div id="nestedDisplay" class="object-display">{
+  "company": "Tech Corp",
+  "address": {
+    "street": "123 Main St",
+    "city": "New York"
+  },
+  "employees": [
+    {"name": "John", "role": "Developer"}
+  ]
+}</div>
+        <input type="text" id="nestedPath" placeholder="Path (e.g., address.city)">
+        <button onclick="accessNested()">Access Nested</button>
+        <div id="nestedResult" class="result"></div>
+    </div>
+
+    <script>
+        let currentObject = {name: "John", age: 30};
+        let nestedObject = {
+            company: "Tech Corp",
+            address: {
+                street: "123 Main St",
+                city: "New York"
+            },
+            employees: [
+                {name: "John", role: "Developer"}
+            ]
+        };
+
+        function updateObjectDisplay() {
+            document.getElementById('objectDisplay').textContent = JSON.stringify(currentObject, null, 2);
+        }
+
+        function addProperty() {
+            const prop = document.getElementById('propName').value;
+            const value = document.getElementById('propValue').value;
+            if (prop && value) {
+                currentObject[prop] = value;
+                updateObjectDisplay();
+                document.getElementById('objectResult').textContent = `Added property: ${prop}`;
+                document.getElementById('propName').value = '';
+                document.getElementById('propValue').value = '';
+            }
+        }
+
+        function deleteProperty() {
+            const prop = document.getElementById('propName').value;
+            if (prop && currentObject.hasOwnProperty(prop)) {
+                delete currentObject[prop];
+                updateObjectDisplay();
+                document.getElementById('objectResult').textContent = `Deleted property: ${prop}`;
+            } else {
+                document.getElementById('objectResult').textContent = 'Property not found';
+            }
+        }
+
+        function showKeys() {
+            const keys = Object.keys(currentObject);
+            document.getElementById('objectResult').textContent = `Keys: ${keys.join(', ')}`;
+        }
+
+        function showValues() {
+            const values = Object.values(currentObject);
+            document.getElementById('objectResult').textContent = `Values: ${values.join(', ')}`;
+        }
+
+        function parseJSON() {
+            const jsonText = document.getElementById('jsonInput').value;
+            try {
+                const parsed = JSON.parse(jsonText);
+                document.getElementById('jsonDisplay').textContent = JSON.stringify(parsed, null, 2);
+                document.getElementById('jsonResult').textContent = 'JSON parsed successfully';
+            } catch (e) {
+                document.getElementById('jsonResult').textContent = `Parse error: ${e.message}`;
+            }
+        }
+
+        function stringifyObject() {
+            const obj = JSON.parse(document.getElementById('jsonInput').value || '{}');
+            const json = JSON.stringify(obj);
+            document.getElementById('jsonDisplay').textContent = json;
+            document.getElementById('jsonResult').textContent = 'Object stringified';
+        }
+
+        function formatJSON() {
+            const jsonText = document.getElementById('jsonInput').value;
+            try {
+                const parsed = JSON.parse(jsonText);
+                const formatted = JSON.stringify(parsed, null, 2);
+                document.getElementById('jsonDisplay').textContent = formatted;
+                document.getElementById('jsonResult').textContent = 'JSON formatted';
+            } catch (e) {
+                document.getElementById('jsonResult').textContent = `Format error: ${e.message}`;
+            }
+        }
+
+        function destructureDemo() {
+            const {name, age} = currentObject;
+            document.getElementById('advancedResult').textContent = `Destructured: name=${name}, age=${age}`;
+        }
+
+        function spreadDemo() {
+            const newObj = {...currentObject, email: 'new@example.com'};
+            document.getElementById('advancedResult').textContent = `Spread result: ${JSON.stringify(newObj)}`;
+        }
+
+        function freezeDemo() {
+            const frozen = Object.freeze({a: 1, b: 2});
+            try {
+                frozen.c = 3; // This will fail silently
+                document.getElementById('advancedResult').textContent = 'Object frozen. Cannot add new properties.';
+            } catch (e) {
+                document.getElementById('advancedResult').textContent = `Freeze error: ${e.message}`;
+            }
+        }
+
+        function prototypeDemo() {
+            function Person(name) {
+                this.name = name;
+            }
+            Person.prototype.greet = function() {
+                return `Hello, ${this.name}`;
+            };
+
+            const person = new Person('Alice');
+            const greeting = person.greet();
+            document.getElementById('advancedResult').textContent = `Prototype demo: ${greeting}`;
+        }
+
+        function accessNested() {
+            const path = document.getElementById('nestedPath').value;
+            try {
+                const value = path.split('.').reduce((obj, key) => obj[key], nestedObject);
+                document.getElementById('nestedResult').textContent = `Value at ${path}: ${value}`;
+            } catch (e) {
+                document.getElementById('nestedResult').textContent = `Access error: ${e.message}`;
+            }
+        }
+
+        // Initialize displays
+        updateObjectDisplay();
+        document.getElementById('nestedDisplay').textContent = JSON.stringify(nestedObject, null, 2);
+    </script>
+
+    <p><a href="jsBasics.html">Back to JavaScript Basics</a></p>
+</body>
+</html>

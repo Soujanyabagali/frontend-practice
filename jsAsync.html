@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Asynchronous Programming</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .demo-section {
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .result {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #dc3545;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+            color: #721c24;
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #4caf50;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Asynchronous Programming</h1>
+
+    <h2>Callbacks</h2>
+    <div class="code-block">
+// Basic callback
+function fetchData(callback) {
+    setTimeout(() => {
+        callback("Data received");
+    }, 1000);
+}
+
+fetchData((result) => {
+    console.log(result);
+});
+
+// Callback hell
+asyncFunction1((result1) => {
+    asyncFunction2(result1, (result2) => {
+        asyncFunction3(result2, (result3) => {
+            console.log(result3);
+        });
+    });
+});
+    </div>
+
+    <h2>Promises</h2>
+    <div class="code-block">
+// Creating a Promise
+const myPromise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        const success = Math.random() > 0.5;
+        if (success) {
+            resolve("Success!");
+        } else {
+            reject("Error!");
+        }
+    }, 1000);
+});
+
+// Using a Promise
+myPromise
+    .then(result => console.log(result))
+    .catch(error => console.error(error));
+
+// Promise methods
+Promise.all([promise1, promise2, promise3]);
+Promise.race([promise1, promise2, promise3]);
+Promise.resolve(value);
+Promise.reject(error);
+    </div>
+
+    <h2>Async/Await</h2>
+    <div class="code-block">
+// Async function
+async function fetchUserData() {
+    try {
+        const response = await fetch('/api/user');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+// Using async function
+fetchUserData().then(data => console.log(data));
+
+// Async with Promise.all
+async function fetchMultipleData() {
+    try {
+        const [user, posts, comments] = await Promise.all([
+            fetch('/api/user'),
+            fetch('/api/posts'),
+            fetch('/api/comments')
+        ]);
+        return { user, posts, comments };
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+    </div>
+
+    <div class="demo-section">
+        <h3>Callback Demo</h3>
+        <button onclick="callbackDemo()">Run Callback Demo</button>
+        <div id="callbackResult" class="result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Promise Demo</h3>
+        <button onclick="promiseDemo()">Run Promise Demo</button>
+        <button onclick="promiseAllDemo()">Run Promise.all Demo</button>
+        <div id="promiseResult" class="result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Async/Await Demo</h3>
+        <button onclick="asyncAwaitDemo()">Run Async/Await Demo</button>
+        <button onclick="asyncErrorDemo()">Run Error Handling Demo</button>
+        <div id="asyncResult" class="result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Fetch API Demo</h3>
+        <input type="text" id="apiUrl" placeholder="API URL (e.g., https://jsonplaceholder.typicode.com/users/1)" value="https://jsonplaceholder.typicode.com/users/1">
+        <button onclick="fetchDemo()">Fetch Data</button>
+        <div id="fetchResult" class="result"></div>
+        <div id="fetchError" class="error" style="display: none;"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Progress Simulation</h3>
+        <button onclick="startProgress()">Start Progress</button>
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="progressResult" class="result"></div>
+    </div>
+
+    <script>
+        // Callback Demo
+        function callbackDemo() {
+            const resultDiv = document.getElementById('callbackResult');
+            resultDiv.innerHTML = 'Starting callback demo... <div class="loading"></div>';
+
+            function simulateAsyncOperation(callback) {
+                setTimeout(() => {
+                    callback('Callback completed!');
+                }, 2000);
+            }
+
+            function nestedCallbacks() {
+                simulateAsyncOperation((result1) => {
+                    resultDiv.innerHTML = `Step 1: ${result1}<br>Processing step 2... <div class="loading"></div>`;
+                    simulateAsyncOperation((result2) => {
+                        resultDiv.innerHTML = `Step 1: ${result1}<br>Step 2: ${result2}<br>Processing step 3... <div class="loading"></div>`;
+                        simulateAsyncOperation((result3) => {
+                            resultDiv.innerHTML = `Step 1: ${result1}<br>Step 2: ${result2}<br>Step 3: ${result3}`;
+                        });
+                    });
+                });
+            }
+
+            nestedCallbacks();
+        }
+
+        // Promise Demo
+        function promiseDemo() {
+            const resultDiv = document.getElementById('promiseResult');
+            resultDiv.innerHTML = 'Creating promise... <div class="loading"></div>';
+
+            const myPromise = new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    const success = Math.random() > 0.3; // 70% success rate
+                    if (success) {
+                        resolve('Promise resolved successfully!');
+                    } else {
+                        reject('Promise rejected!');
+                    }
+                }, 1500);
+            });
+
+            myPromise
+                .then(result => {
+                    resultDiv.innerHTML = result;
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `<span style="color: red;">${error}</span>`;
+                });
+        }
+
+        function promiseAllDemo() {
+            const resultDiv = document.getElementById('promiseResult');
+            resultDiv.innerHTML = 'Running multiple promises... <div class="loading"></div>';
+
+            const promise1 = new Promise(resolve => setTimeout(() => resolve('Promise 1'), 1000));
+            const promise2 = new Promise(resolve => setTimeout(() => resolve('Promise 2'), 1500));
+            const promise3 = new Promise(resolve => setTimeout(() => resolve('Promise 3'), 800));
+
+            Promise.all([promise1, promise2, promise3])
+                .then(results => {
+                    resultDiv.innerHTML = `All promises resolved:<br>${results.join('<br>')}`;
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `<span style="color: red;">Error: ${error}</span>`;
+                });
+        }
+
+        // Async/Await Demo
+        async function asyncAwaitDemo() {
+            const resultDiv = document.getElementById('asyncResult');
+            resultDiv.innerHTML = 'Starting async operation... <div class="loading"></div>';
+
+            try {
+                const result1 = await simulateAsyncAwait('Operation 1', 1000);
+                resultDiv.innerHTML = result1 + '<br>Starting operation 2... <div class="loading"></div>';
+
+                const result2 = await simulateAsyncAwait('Operation 2', 1000);
+                resultDiv.innerHTML = result1 + '<br>' + result2 + '<br>Starting operation 3... <div class="loading"></div>';
+
+                const result3 = await simulateAsyncAwait('Operation 3', 1000);
+                resultDiv.innerHTML = result1 + '<br>' + result2 + '<br>' + result3;
+
+            } catch (error) {
+                resultDiv.innerHTML = `<span style="color: red;">Error: ${error}</span>`;
+            }
+        }
+
+        function simulateAsyncAwait(message, delay) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    const success = Math.random() > 0.2; // 80% success rate
+                    if (success) {
+                        resolve(`${message} completed successfully!`);
+                    } else {
+                        reject(`${message} failed!`);
+                    }
+                }, delay);
+            });
+        }
+
+        async function asyncErrorDemo() {
+            const resultDiv = document.getElementById('asyncResult');
+            resultDiv.innerHTML = 'Starting async error demo... <div class="loading"></div>';
+
+            try {
+                await simulateAsyncAwait('Will fail', 1000);
+            } catch (error) {
+                resultDiv.innerHTML = `<span style="color: red;">Caught error: ${error}</span>`;
+            }
+        }
+
+        // Fetch API Demo
+        async function fetchDemo() {
+            const url = document.getElementById('apiUrl').value;
+            const resultDiv = document.getElementById('fetchResult');
+            const errorDiv = document.getElementById('fetchError');
+
+            resultDiv.innerHTML = 'Fetching data... <div class="loading"></div>';
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                errorDiv.textContent = `Fetch error: ${error.message}`;
+                errorDiv.style.display = 'block';
+                resultDiv.innerHTML = '';
+            }
+        }
+
+        // Progress Simulation
+        async function startProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const resultDiv = document.getElementById('progressResult');
+
+            progressFill.style.width = '0%';
+            resultDiv.innerHTML = 'Starting progress...';
+
+            for (let i = 0; i <= 100; i += 10) {
+                await new Promise(resolve => setTimeout(resolve, 200));
+                progressFill.style.width = `${i}%`;
+                resultDiv.innerHTML = `Progress: ${i}%`;
+            }
+
+            resultDiv.innerHTML = 'Progress completed!';
+        }
+    </script>
+
+    <p><a href="jsBasics.html">Back to JavaScript Basics</a></p>
+</body>
+</html>

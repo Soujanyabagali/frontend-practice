@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Handling</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .demo-section {
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .event-log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        .clickable {
+            background-color: #e9ecef;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .clickable:hover {
+            background-color: #dee2e6;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .keyboard-demo {
+            border: 2px dashed #28a745;
+            padding: 20px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Event Handling</h1>
+
+    <h2>Event Types</h2>
+    <div class="code-block">
+// Mouse Events
+click, dblclick, mousedown, mouseup, mousemove
+mouseenter, mouseleave, mouseover, mouseout
+
+// Keyboard Events
+keydown, keyup, keypress
+
+// Form Events
+submit, change, focus, blur, input
+
+// Window Events
+load, resize, scroll, beforeunload
+
+// Touch Events (mobile)
+touchstart, touchmove, touchend
+    </div>
+
+    <h2>Adding Event Listeners</h2>
+    <div class="code-block">
+// Method 1: addEventListener (recommended)
+element.addEventListener('click', function(event) {
+    console.log('Clicked!');
+});
+
+// Method 2: HTML attribute (not recommended)
+<button onclick="handleClick()">Click</button>
+
+// Method 3: DOM property
+element.onclick = function(event) {
+    console.log('Clicked!');
+};
+    </div>
+
+    <h2>Event Object</h2>
+    <div class="code-block">
+function handleEvent(event) {
+    // Prevent default behavior
+    event.preventDefault();
+
+    // Stop event bubbling
+    event.stopPropagation();
+
+    // Event properties
+    console.log(event.type);        // Event type
+    console.log(event.target);      // Element that triggered event
+    console.log(event.currentTarget); // Element with listener
+    console.log(event.clientX, event.clientY); // Mouse coordinates
+}
+    </div>
+
+    <h2>Interactive Demos</h2>
+
+    <div class="demo-section">
+        <h3>Mouse Events</h3>
+        <div class="clickable" id="mouseArea">
+            Click, double-click, or move mouse here
+        </div>
+        <button onclick="clearLog()">Clear Log</button>
+        <div id="mouseLog" class="event-log"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Keyboard Events</h3>
+        <div class="keyboard-demo" id="keyboardArea" tabindex="0">
+            Click here and type something
+        </div>
+        <div id="keyboardLog" class="event-log"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Form Events</h3>
+        <form id="demoForm">
+            <input type="text" id="textInput" placeholder="Type something">
+            <select id="selectInput">
+                <option value="">Choose an option</option>
+                <option value="option1">Option 1</option>
+                <option value="option2">Option 2</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="formLog" class="event-log"></div>
+    </div>
+
+    <div class="demo-section">
+        <h3>Event Delegation</h3>
+        <div id="delegationContainer">
+            <button class="delegated-btn">Button 1</button>
+            <button class="delegated-btn">Button 2</button>
+            <button class="delegated-btn">Button 3</button>
+        </div>
+        <button onclick="addNewButton()">Add New Button</button>
+        <div id="delegationLog" class="event-log"></div>
+    </div>
+
+    <script>
+        // Mouse Events Demo
+        const mouseArea = document.getElementById('mouseArea');
+        const mouseLog = document.getElementById('mouseLog');
+
+        function logEvent(logElement, message) {
+            const timestamp = new Date().toLocaleTimeString();
+            logElement.innerHTML += `[${timestamp}] ${message}<br>`;
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+
+        mouseArea.addEventListener('click', (e) => {
+            logEvent(mouseLog, `Click at (${e.clientX}, ${e.clientY})`);
+        });
+
+        mouseArea.addEventListener('dblclick', (e) => {
+            logEvent(mouseLog, 'Double click');
+        });
+
+        mouseArea.addEventListener('mousedown', (e) => {
+            logEvent(mouseLog, `Mouse down: ${e.button}`);
+        });
+
+        mouseArea.addEventListener('mouseup', (e) => {
+            logEvent(mouseLog, `Mouse up: ${e.button}`);
+        });
+
+        mouseArea.addEventListener('mouseenter', () => {
+            logEvent(mouseLog, 'Mouse enter');
+        });
+
+        mouseArea.addEventListener('mouseleave', () => {
+            logEvent(mouseLog, 'Mouse leave');
+        });
+
+        // Keyboard Events Demo
+        const keyboardArea = document.getElementById('keyboardArea');
+        const keyboardLog = document.getElementById('keyboardLog');
+
+        keyboardArea.addEventListener('keydown', (e) => {
+            logEvent(keyboardLog, `Key down: ${e.key} (code: ${e.code})`);
+        });
+
+        keyboardArea.addEventListener('keyup', (e) => {
+            logEvent(keyboardLog, `Key up: ${e.key}`);
+        });
+
+        keyboardArea.addEventListener('keypress', (e) => {
+            logEvent(keyboardLog, `Key press: ${e.key}`);
+        });
+
+        // Form Events Demo
+        const formLog = document.getElementById('formLog');
+        const textInput = document.getElementById('textInput');
+        const selectInput = document.getElementById('selectInput');
+        const demoForm = document.getElementById('demoForm');
+
+        textInput.addEventListener('input', (e) => {
+            logEvent(formLog, `Input: "${e.target.value}"`);
+        });
+
+        textInput.addEventListener('focus', () => {
+            logEvent(formLog, 'Text input focused');
+        });
+
+        textInput.addEventListener('blur', () => {
+            logEvent(formLog, 'Text input blurred');
+        });
+
+        selectInput.addEventListener('change', (e) => {
+            logEvent(formLog, `Select changed to: ${e.target.value}`);
+        });
+
+        demoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            logEvent(formLog, 'Form submitted');
+        });
+
+        // Event Delegation Demo
+        const delegationContainer = document.getElementById('delegationContainer');
+        const delegationLog = document.getElementById('delegationLog');
+
+        delegationContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('delegated-btn')) {
+                logEvent(delegationLog, `Button "${e.target.textContent}" clicked`);
+            }
+        });
+
+        function addNewButton() {
+            const newBtn = document.createElement('button');
+            newBtn.className = 'delegated-btn';
+            newBtn.textContent = `Button ${delegationContainer.children.length + 1}`;
+            delegationContainer.appendChild(newBtn);
+        }
+
+        function clearLog() {
+            mouseLog.innerHTML = '';
+            keyboardLog.innerHTML = '';
+            formLog.innerHTML = '';
+            delegationLog.innerHTML = '';
+        }
+
+        // Window Events
+        window.addEventListener('resize', () => {
+            console.log(`Window resized to ${window.innerWidth}x${window.innerHeight}`);
+        });
+
+        window.addEventListener('scroll', () => {
+            console.log(`Scrolled to ${window.scrollY}`);
+        });
+    </script>
+
+    <p><a href="jsBasics.html">Back to JavaScript Basics</a></p>
+</body>
+</html>

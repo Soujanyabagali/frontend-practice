@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Responsive Design</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        /* Responsive Images */
+        .responsive-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Responsive Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Responsive Grid */
+        .responsive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        /* Responsive Flexbox */
+        .responsive-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .flex-item {
+            flex: 1 1 200px;
+            background-color: #e0e0e0;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .responsive-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .responsive-flex {
+                flex-direction: column;
+            }
+
+            .flex-item {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .grid-item, .flex-item {
+                padding: 15px;
+            }
+        }
+
+        /* Responsive Typography */
+        .responsive-text {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .responsive-text {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .responsive-text {
+                font-size: 0.9em;
+            }
+        }
+
+        /* Responsive Navigation */
+        .nav {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            margin: 20px 0;
+        }
+
+        .nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav li {
+            display: inline;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+        }
+
+        .nav a:hover {
+            background-color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .nav ul {
+                flex-direction: column;
+            }
+
+            .nav li {
+                text-align: center;
+            }
+        }
+
+        /* Responsive Table */
+        .responsive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .responsive-table th,
+        .responsive-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .responsive-table th {
+            background-color: #f2f2f2;
+        }
+
+        @media (max-width: 768px) {
+            .responsive-table {
+                font-size: 0.8em;
+            }
+
+            .responsive-table th,
+            .responsive-table td {
+                padding: 4px;
+            }
+        }
+
+        /* Viewport Units */
+        .viewport-demo {
+            height: 50vh;
+            background-color: lightblue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            font-size: 2vw;
+        }
+
+        @media (max-width: 768px) {
+            .viewport-demo {
+                font-size: 4vw;
+            }
+        }
+
+        /* Breakpoints Info */
+        .breakpoint-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #007bff;
+        }
+
+        .current-size {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Responsive Design</h1>
+
+        <div class="breakpoint-info">
+            <p>Current screen size: <span class="current-size" id="screen-size"></span></p>
+            <p>Resize your browser window to see responsive changes!</p>
+        </div>
+
+        <h2>Responsive Images</h2>
+        <img src="https://via.placeholder.com/800x400" alt="Responsive Image" class="responsive-image">
+
+        <h2>Responsive Grid</h2>
+        <div class="responsive-grid">
+            <div class="grid-item">Grid Item 1</div>
+            <div class="grid-item">Grid Item 2</div>
+            <div class="grid-item">Grid Item 3</div>
+            <div class="grid-item">Grid Item 4</div>
+        </div>
+
+        <h2>Responsive Flexbox</h2>
+        <div class="responsive-flex">
+            <div class="flex-item">Flex Item 1</div>
+            <div class="flex-item">Flex Item 2</div>
+            <div class="flex-item">Flex Item 3</div>
+        </div>
+
+        <h2>Responsive Navigation</h2>
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+
+        <h2>Responsive Typography</h2>
+        <p class="responsive-text">This text changes size based on screen width. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+        <h2>Responsive Table</h2>
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>City</th>
+                    <th>Occupation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Doe</td>
+                    <td>30</td>
+                    <td>New York</td>
+                    <td>Developer</td>
+                </tr>
+                <tr>
+                    <td>Jane Smith</td>
+                    <td>25</td>
+                    <td>Los Angeles</td>
+                    <td>Designer</td>
+                </tr>
+                <tr>
+                    <td>Bob Johnson</td>
+                    <td>35</td>
+                    <td>Chicago</td>
+                    <td>Manager</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Viewport Units</h2>
+        <div class="viewport-demo">
+            This div is 50% of viewport height and font size scales with viewport width
+        </div>
+
+        <p><a href="cssBasics.html">Back to CSS Basics</a></p>
+    </div>
+
+    <script>
+        function updateScreenSize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('screen-size').textContent = `${width} x ${height}px`;
+        }
+
+        window.addEventListener('resize', updateScreenSize);
+        updateScreenSize(); // Initial call
+    </script>
+</body>
+</html>

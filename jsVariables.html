@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Variables and Data Types</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .output {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Variables and Data Types</h1>
+
+    <h2>Variable Declaration</h2>
+    <div class="code-block">
+// var (function-scoped, can be redeclared)
+var name = "John";
+
+// let (block-scoped, cannot be redeclared in same scope)
+let age = 25;
+
+// const (block-scoped, cannot be reassigned)
+const PI = 3.14159;
+    </div>
+
+    <h2>Data Types</h2>
+
+    <h3>Primitive Data Types</h3>
+    <div class="code-block">
+// String
+let stringVar = "Hello World";
+
+// Number
+let numberVar = 42;
+let floatVar = 3.14;
+
+// Boolean
+let booleanVar = true;
+
+// Undefined
+let undefinedVar;
+
+// Null
+let nullVar = null;
+
+// Symbol (ES6)
+let symbolVar = Symbol('unique');
+
+// BigInt (ES11)
+let bigIntVar = 1234567890123456789012345678901234567890n;
+    </div>
+
+    <h3>Reference Data Types</h3>
+    <div class="code-block">
+// Object
+let objectVar = {
+    name: "John",
+    age: 30
+};
+
+// Array
+let arrayVar = [1, 2, 3, 4, 5];
+
+// Function
+let functionVar = function() {
+    return "Hello";
+};
+    </div>
+
+    <h2>Type Checking</h2>
+    <div class="code-block">
+// typeof operator
+console.log(typeof "Hello");        // "string"
+console.log(typeof 42);             // "number"
+console.log(typeof true);           // "boolean"
+console.log(typeof undefined);      // "undefined"
+console.log(typeof null);           // "object" (quirk)
+console.log(typeof {});             // "object"
+console.log(typeof []);             // "object"
+console.log(typeof function(){});   // "function"
+    </div>
+
+    <h2>Type Conversion</h2>
+    <div class="code-block">
+// String to Number
+let strNum = "42";
+let num = Number(strNum);           // 42
+let num2 = parseInt(strNum);        // 42
+let num3 = parseFloat("3.14");      // 3.14
+
+// Number to String
+let numStr = 42;
+let str = String(numStr);           // "42"
+let str2 = numStr.toString();       // "42"
+
+// To Boolean
+let truthy = Boolean(1);            // true
+let falsy = Boolean(0);             // false
+let falsy2 = Boolean("");           // false
+    </div>
+
+    <h2>Interactive Examples</h2>
+    <button onclick="demonstrateVariables()">Demonstrate Variables</button>
+    <button onclick="checkTypes()">Check Data Types</button>
+    <button onclick="typeConversion()">Type Conversion</button>
+
+    <div id="output" class="output"></div>
+
+    <script>
+        function demonstrateVariables() {
+            // Variable declarations
+            var varVariable = "I can be redeclared";
+            let letVariable = "I cannot be redeclared in same scope";
+            const constVariable = "I cannot be reassigned";
+
+            // Display results
+            document.getElementById('output').innerHTML = `
+                <h3>Variable Demonstration:</h3>
+                <p><strong>var:</strong> ${varVariable}</p>
+                <p><strong>let:</strong> ${letVariable}</p>
+                <p><strong>const:</strong> ${constVariable}</p>
+            `;
+        }
+
+        function checkTypes() {
+            let results = [];
+            results.push(`"Hello": ${typeof "Hello"}`);
+            results.push(`42: ${typeof 42}`);
+            results.push(`true: ${typeof true}`);
+            results.push(`undefined: ${typeof undefined}`);
+            results.push(`null: ${typeof null}`);
+            results.push(`{}: ${typeof {}}`);
+            results.push(`[]: ${typeof []}`);
+            results.push(`function(){}: ${typeof function(){}}`);
+
+            document.getElementById('output').innerHTML = `
+                <h3>Data Type Checking:</h3>
+                <ul>
+                    ${results.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        function typeConversion() {
+            let results = [];
+            results.push(`Number("42"): ${Number("42")}`);
+            results.push(`String(42): ${String(42)}`);
+            results.push(`Boolean(1): ${Boolean(1)}`);
+            results.push(`Boolean(0): ${Boolean(0)}`);
+            results.push(`Boolean(""): ${Boolean("")}`);
+
+            document.getElementById('output').innerHTML = `
+                <h3>Type Conversion:</h3>
+                <ul>
+                    ${results.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+            `;
+        }
+    </script>
+
+    <p><a href="jsBasics.html">Back to JavaScript Basics</a></p>
+</body>
+</html>

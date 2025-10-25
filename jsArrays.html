@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays and Methods</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .demo-section {
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            width: 200px;
+        }
+        .result {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .array-display {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 3px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .method-group {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Arrays and Methods</h1>
+
+    <h2>Creating Arrays</h2>
+    <div class="code-block">
+// Array literal
+let fruits = ['apple', 'banana', 'orange'];
+
+// Constructor
+let numbers = new Array(1, 2, 3, 4, 5);
+
+// Empty array
+let empty = [];
+
+// Array with mixed types
+let mixed = [1, 'hello', true, {name: 'John'}];
+    </div>
+
+    <h2>Accessing Elements</h2>
+    <div class="code-block">
+// By index (zero-based)
+let first = fruits[0];    // 'apple'
+let last = fruits[fruits.length - 1];  // 'orange'
+
+// Modifying elements
+fruits[1] = 'grape';     // ['apple', 'grape', 'orange']
+    </div>
+
+    <div class="demo-section">
+        <h3>Array Creation and Access Demo</h3>
+        <input type="text" id="arrayInput" placeholder="Enter comma-separated values">
+        <button onclick="createArray()">Create Array</button>
+        <button onclick="accessElement()">Access Element</button>
+        <input type="number" id="indexInput" placeholder="Index" style="width: 80px;">
+        <div id="arrayResult" class="result"></div>
+        <div id="arrayDisplay" class="array-display"></div>
+    </div>
+
+    <div class="method-group">
+        <h2>Mutating Array Methods</h2>
+        <div class="code-block">
+// Add to end
+array.push(item);
+
+// Remove from end
+array.pop();
+
+// Add to beginning
+array.unshift(item);
+
+// Remove from beginning
+array.shift();
+
+// Insert at index
+array.splice(start, deleteCount, ...items);
+
+// Reverse array
+array.reverse();
+
+// Sort array
+array.sort();
+
+// Fill array
+array.fill(value, start, end);
+        </div>
+
+        <div class="demo-section">
+            <h3>Mutating Methods Demo</h3>
+            <div id="mutateArray" class="array-display">['apple', 'banana', 'orange', 'grape']</div>
+            <input type="text" id="mutateInput" placeholder="Value to add/remove">
+            <button onclick="pushItem()">Push</button>
+            <button onclick="popItem()">Pop</button>
+            <button onclick="unshiftItem()">Unshift</button>
+            <button onclick="shiftItem()">Shift</button>
+            <button onclick="reverseArray()">Reverse</button>
+            <button onclick="sortArray()">Sort</button>
+            <button onclick="resetArray()">Reset</button>
+        </div>
+    </div>
+
+    <div class="method-group">
+        <h2>Non-Mutating Array Methods</h2>
+        <div class="code-block">
+// Create new array
+array.concat(otherArray);
+array.slice(start, end);
+
+// Find elements
+array.indexOf(item);
+array.lastIndexOf(item);
+array.includes(item);
+array.find(callback);
+array.findIndex(callback);
+
+// Transform array
+array.map(callback);
+array.filter(callback);
+array.reduce(callback, initialValue);
+
+// Iterate
+array.forEach(callback);
+array.some(callback);
+array.every(callback);
+        </div>
+
+        <div class="demo-section">
+            <h3>Non-Mutating Methods Demo</h3>
+            <div id="nonMutateArray" class="array-display">[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</div>
+            <button onclick="mapDemo()">Map (double)</button>
+            <button onclick="filterDemo()">Filter (even)</button>
+            <button onclick="reduceDemo()">Reduce (sum)</button>
+            <button onclick="findDemo()">Find (>5)</button>
+            <button onclick="sliceDemo()">Slice (2, 5)</button>
+            <div id="methodResult" class="result"></div>
+        </div>
+    </div>
+
+    <div class="method-group">
+        <h2>Advanced Array Methods</h2>
+        <div class="code-block">
+// ES6+ methods
+array.flat(depth);
+array.flatMap(callback);
+
+// Array.from (create array from iterable)
+Array.from(iterable, mapFunction);
+
+// Array.of (create array with arguments)
+Array.of(1, 2, 3);
+
+// Array.isArray (check if array)
+Array.isArray(value);
+        </div>
+
+        <div class="demo-section">
+            <h3>Advanced Methods Demo</h3>
+            <div id="advancedArray" class="array-display">[[1, 2], [3, 4], [5, 6]]</div>
+            <button onclick="flatDemo()">Flat</button>
+            <button onclick="flatMapDemo()">FlatMap</button>
+            <button onclick="fromDemo()">Array.from</button>
+            <div id="advancedResult" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentArray = [];
+        let mutateArray = ['apple', 'banana', 'orange', 'grape'];
+        let nonMutateArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        let advancedArray = [[1, 2], [3, 4], [5, 6]];
+
+        function updateDisplay(elementId, array) {
+            document.getElementById(elementId).textContent = JSON.stringify(array);
+        }
+
+        // Array creation and access
+        function createArray() {
+            const input = document.getElementById('arrayInput').value;
+            if (input.trim()) {
+                currentArray = input.split(',').map(item => item.trim());
+                updateDisplay('arrayDisplay', currentArray);
+                document.getElementById('arrayResult').textContent = `Array created with ${currentArray.length} elements`;
+            }
+        }
+
+        function accessElement() {
+            const index = parseInt(document.getElementById('indexInput').value);
+            if (!isNaN(index) && index >= 0 && index < currentArray.length) {
+                const element = currentArray[index];
+                document.getElementById('arrayResult').textContent = `Element at index ${index}: ${element}`;
+            } else {
+                document.getElementById('arrayResult').textContent = 'Invalid index';
+            }
+        }
+
+        // Mutating methods
+        function pushItem() {
+            const item = document.getElementById('mutateInput').value || 'new item';
+            mutateArray.push(item);
+            updateDisplay('mutateArray', mutateArray);
+            document.getElementById('mutateInput').value = '';
+        }
+
+        function popItem() {
+            if (mutateArray.length > 0) {
+                const removed = mutateArray.pop();
+                updateDisplay('mutateArray', mutateArray);
+                document.getElementById('methodResult').textContent = `Removed: ${removed}`;
+            }
+        }
+
+        function unshiftItem() {
+            const item = document.getElementById('mutateInput').value || 'new item';
+            mutateArray.unshift(item);
+            updateDisplay('mutateArray', mutateArray);
+            document.getElementById('mutateInput').value = '';
+        }
+
+        function shiftItem() {
+            if (mutateArray.length > 0) {
+                const removed = mutateArray.shift();
+                updateDisplay('mutateArray', mutateArray);
+                document.getElementById('methodResult').textContent = `Removed: ${removed}`;
+            }
+        }
+
+        function reverseArray() {
+            mutateArray.reverse();
+            updateDisplay('mutateArray', mutateArray);
+        }
+
+        function sortArray() {
+            mutateArray.sort();
+            updateDisplay('mutateArray', mutateArray);
+        }
+
+        function resetArray() {
+            mutateArray = ['apple', 'banana', 'orange', 'grape'];
+            updateDisplay('mutateArray', mutateArray);
+        }
+
+        // Non-mutating methods
+        function mapDemo() {
+            const result = nonMutateArray.map(num => num * 2);
+            document.getElementById('methodResult').textContent = `Map result: ${JSON.stringify(result)}`;
+        }
+
+        function filterDemo() {
+            const result = nonMutateArray.filter(num => num % 2 === 0);
+            document.getElementById('methodResult').textContent = `Filter result: ${JSON.stringify(result)}`;
+        }
+
+        function reduceDemo() {
+            const result = nonMutateArray.reduce((sum, num) => sum + num, 0);
+            document.getElementById('methodResult').textContent = `Reduce result: ${result}`;
+        }
+
+        function findDemo() {
+            const result = nonMutateArray.find(num => num > 5);
+            document.getElementById('methodResult').textContent = `Find result: ${result}`;
+        }
+
+        function sliceDemo() {
+            const result = nonMutateArray.slice(2, 5);
+            document.getElementById('methodResult').textContent = `Slice result: ${JSON.stringify(result)}`;
+        }
+
+        // Advanced methods
+        function flatDemo() {
+            const result = advancedArray.flat();
+            document.getElementById('advancedResult').textContent = `Flat result: ${JSON.stringify(result)}`;
+        }
+
+        function flatMapDemo() {
+            const result = advancedArray.flatMap(arr => arr.map(num => num * 2));
+            document.getElementById('advancedResult').textContent = `FlatMap result: ${JSON.stringify(result)}`;
+        }
+
+        function fromDemo() {
+            const result = Array.from('hello');
+            document.getElementById('advancedResult').textContent = `Array.from result: ${JSON.stringify(result)}`;
+        }
+
+        // Initialize displays
+        updateDisplay('mutateArray', mutateArray);
+        updateDisplay('nonMutateArray', nonMutateArray);
+        updateDisplay('advancedArray', advancedArray);
+    </script>
+
+    <p><a href="jsBasics.html">Back to JavaScript Basics</a></p>
+</body>
+</html>

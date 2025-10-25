@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .box-model-demo {
+            background-color: #f0f0f0;
+            border: 5px solid #333;
+            padding: 20px;
+            margin: 20px;
+            width: 200px;
+            height: 100px;
+        }
+
+        .content-box {
+            box-sizing: content-box;
+            background-color: lightblue;
+            border: 5px solid blue;
+            padding: 20px;
+            margin: 20px;
+            width: 200px;
+            height: 100px;
+        }
+
+        .border-box {
+            box-sizing: border-box;
+            background-color: lightgreen;
+            border: 5px solid green;
+            padding: 20px;
+            margin: 20px;
+            width: 200px;
+            height: 100px;
+        }
+
+        .margin-demo {
+            background-color: yellow;
+            border: 2px solid orange;
+            padding: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            margin-left: 40px;
+            margin-right: 40px;
+        }
+
+        .padding-demo {
+            background-color: pink;
+            border: 2px solid red;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            padding-left: 50px;
+            padding-right: 50px;
+            margin: 20px;
+        }
+
+        .border-demo {
+            background-color: lightgray;
+            border-top: 5px solid red;
+            border-right: 5px solid blue;
+            border-bottom: 5px solid green;
+            border-left: 5px solid purple;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .outline-demo {
+            background-color: lightcyan;
+            border: 2px solid teal;
+            padding: 20px;
+            margin: 20px;
+            outline: 5px solid magenta;
+            outline-offset: 10px;
+        }
+
+        .box-sizing-demo {
+            display: inline-block;
+            vertical-align: top;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Box Model</h1>
+
+    <h2>Basic Box Model</h2>
+    <div class="box-model-demo">
+        Content<br>
+        Width: 200px<br>
+        Height: 100px<br>
+        Border: 5px<br>
+        Padding: 20px<br>
+        Margin: 20px
+    </div>
+
+    <h2>Box-sizing: content-box vs border-box</h2>
+    <div class="box-sizing-demo content-box">
+        <strong>content-box</strong><br>
+        Total width: 200 + 40 + 10 = 250px<br>
+        (content 200 + padding 40 + border 10)
+    </div>
+    <div class="box-sizing-demo border-box">
+        <strong>border-box</strong><br>
+        Total width: 200px<br>
+        (includes padding and border)
+    </div>
+
+    <h2>Margin</h2>
+    <div class="margin-demo">
+        This box has margins: top 20px, bottom 20px, left 40px, right 40px
+    </div>
+
+    <h2>Padding</h2>
+    <div class="padding-demo">
+        This box has padding: top 30px, bottom 30px, left 50px, right 50px
+    </div>
+
+    <h2>Border</h2>
+    <div class="border-demo">
+        This box has different border styles on each side
+    </div>
+
+    <h2>Outline</h2>
+    <div class="outline-demo">
+        This box has an outline (doesn't affect layout)
+    </div>
+
+    <p><a href="cssBasics.html">Back to CSS Basics</a></p>
+</body>
+</html>

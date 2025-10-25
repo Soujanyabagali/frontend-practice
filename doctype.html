@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Doctype</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .doctype-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .code-example { background: #e9ecef; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+        .important { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .comparison div { padding: 15px; border-radius: 5px; }
+        .with-doctype { background: #e8f5e8; border: 2px solid #4caf50; }
+        .without-doctype { background: #ffebee; border: 2px solid #f44336; }
+    </style>
+</head>
+<body>
+    <h1>HTML Doctype Declaration</h1>
+
+    <div class="doctype-section">
+        <h2>What is Doctype?</h2>
+        <p>The Doctype declaration is the first line in an HTML document. It tells the browser which version of HTML the page is using. This helps the browser render the page correctly.</p>
+
+        <div class="code-example">
+            <!DOCTYPE html>
+        </div>
+
+        <p>The modern HTML5 doctype is simply <code><!DOCTYPE html></code> - it's short, simple, and works for all modern browsers.</p>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Why Doctype Matters</h2>
+        <div class="comparison">
+            <div class="with-doctype">
+                <h3>With Doctype</h3>
+                <ul>
+                    <li>Standards mode rendering</li>
+                    <li>Consistent across browsers</li>
+                    <li>Modern CSS and HTML features</li>
+                    <li>Better accessibility support</li>
+                </ul>
+            </div>
+            <div class="without-doctype">
+                <h3>Without Doctype</h3>
+                <ul>
+                    <li>Quirks mode rendering</li>
+                    <li>Inconsistent browser behavior</li>
+                    <li>Legacy rendering bugs</li>
+                    <li>Poor accessibility</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Doctype History</h2>
+
+        <h3>HTML 4.01 Strict</h3>
+        <div class="code-example">
+            <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+        </div>
+
+        <h3>XHTML 1.0 Strict</h3>
+        <div class="code-example">
+            <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+        </div>
+
+        <h3>HTML5 (Current)</h3>
+        <div class="code-example">
+            <!DOCTYPE html>
+        </div>
+
+        <p>HTML5 simplified the doctype to make it easier to remember and type. All modern browsers support it.</p>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Complete HTML Document Structure</h2>
+        <div class="code-example">
+            <!DOCTYPE html><br>
+            <html lang="en"><br>
+            <head><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta charset="UTF-8"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta name="viewport" content="width=device-width, initial-scale=1.0"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<title>Document Title</title><br>
+            </head><br>
+            <body><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<h1>Hello World</h1><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<p>This is a paragraph.</p><br>
+            </body><br>
+            </html>
+        </div>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Common Mistakes</h2>
+        <div class="important">
+            <h3>Don't:</h3>
+            <ul>
+                <li>Forget the doctype entirely</li>
+                <li>Use old HTML 4.01 or XHTML doctypes</li>
+                <li>Add extra spaces or characters</li>
+                <li>Put it anywhere except the very first line</li>
+                <li>Mix up the case (it's case-insensitive but conventionally uppercase)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Doctype and Browser Modes</h2>
+
+        <h3>Standards Mode</h3>
+        <p>When a proper doctype is present, browsers render the page according to modern web standards. This ensures consistent behavior across different browsers.</p>
+
+        <h3>Quirks Mode</h3>
+        <p>Without a doctype or with certain old doctypes, browsers enter "quirks mode" where they emulate old browser behaviors. This can cause layout and styling issues.</p>
+
+        <h3>Almost Standards Mode</h3>
+        <p>Some transitional doctypes trigger "almost standards mode," which is mostly standards-compliant but with some quirks for table cell vertical alignment.</p>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Always include <code><!DOCTYPE html></code> as the first line</li>
+            <li>Use HTML5 doctype for all new projects</li>
+            <li>Test your pages in multiple browsers</li>
+            <li>Use the W3C validator to check your HTML</li>
+            <li>Keep the doctype simple and consistent</li>
+        </ul>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Doctype Validation</h2>
+        <p>You can validate your HTML document using the W3C Markup Validator:</p>
+        <ul>
+            <li><a href="https://validator.w3.org/" target="_blank">W3C Markup Validator</a></li>
+        </ul>
+        <p>The validator will check if your doctype is correct and if your HTML follows web standards.</p>
+    </div>
+
+    <div class="doctype-section">
+        <h2>Modern Web Standards</h2>
+        <p>The HTML5 doctype is part of the modern web standards that include:</p>
+        <ul>
+            <li>Semantic HTML elements</li>
+            <li>CSS3 features</li>
+            <li>JavaScript APIs</li>
+            <li>Responsive design</li>
+            <li>Accessibility standards</li>
+        </ul>
+        <p>Using the correct doctype ensures you can take advantage of all these modern features.</p>
+    </div>
+</body>
+</html>

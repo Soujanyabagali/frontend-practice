@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM Manipulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .demo-section {
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .highlight {
+            background-color: yellow;
+        }
+        .new-element {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript DOM Manipulation</h1>
+
+    <h2>Selecting Elements</h2>
+    <div class="code-block">
+// Get element by ID
+document.getElementById('myId');
+
+// Get elements by class name
+document.getElementsByClassName('myClass');
+
+// Get elements by tag name
+document.getElementsByTagName('div');
+
+// Query selector (modern way)
+document.querySelector('#myId');
+document.querySelector('.myClass');
+document.querySelectorAll('.myClass');
+    </div>
+
+    <h2>Manipulating Content and Attributes</h2>
+    <div class="code-block">
+// Change text content
+element.textContent = "New text";
+
+// Change HTML content
+element.innerHTML = "<strong>New HTML</strong>";
+
+// Get/set attributes
+element.getAttribute('src');
+element.setAttribute('src', 'new-image.jpg');
+
+// Style manipulation
+element.style.color = 'red';
+element.style.fontSize = '20px';
+    </div>
+
+    <h2>Creating and Removing Elements</h2>
+    <div class="code-block">
+// Create new element
+const newDiv = document.createElement('div');
+newDiv.textContent = 'New element';
+
+// Add to DOM
+parentElement.appendChild(newDiv);
+
+// Remove element
+element.remove();
+
+// Insert before/after
+parent.insertBefore(newElement, referenceElement);
+    </div>
+
+    <h2>Interactive Demo</h2>
+
+    <div class="demo-section">
+        <h3>Element Selection and Styling</h3>
+        <p id="demo-text">This is a demo paragraph.</p>
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="changeColor()">Change Color</button>
+        <button onclick="toggleHighlight()">Toggle Highlight</button>
+    </div>
+
+    <div class="demo-section">
+        <h3>Dynamic Element Creation</h3>
+        <div id="container">
+            <p>Existing paragraph</p>
+        </div>
+        <input type="text" id="newText" placeholder="Enter text for new element">
+        <button onclick="addElement()">Add Element</button>
+        <button onclick="removeLast()">Remove Last</button>
+        <button onclick="clearAll()">Clear All</button>
+    </div>
+
+    <div class="demo-section">
+        <h3>Form Interaction</h3>
+        <select id="colorSelect">
+            <option value="red">Red</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+        </select>
+        <button onclick="changeBackground()">Change Background</button>
+        <button onclick="resetBackground()">Reset</button>
+    </div>
+
+    <div class="demo-section">
+        <h3>Event Listeners</h3>
+        <button id="eventBtn">Click me!</button>
+        <div id="eventOutput">Event output will appear here</div>
+    </div>
+
+    <script>
+        // Element selection and styling functions
+        function changeText() {
+            const element = document.getElementById('demo-text');
+            element.textContent = 'Text has been changed!';
+        }
+
+        function changeColor() {
+            const element = document.getElementById('demo-text');
+            element.style.color = 'blue';
+            element.style.fontWeight = 'bold';
+        }
+
+        function toggleHighlight() {
+            const element = document.getElementById('demo-text');
+            element.classList.toggle('highlight');
+        }
+
+        // Dynamic element creation functions
+        function addElement() {
+            const container = document.getElementById('container');
+            const newText = document.getElementById('newText').value || 'New element';
+
+            const newParagraph = document.createElement('p');
+            newParagraph.textContent = newText;
+            newParagraph.className = 'new-element';
+
+            container.appendChild(newParagraph);
+            document.getElementById('newText').value = '';
+        }
+
+        function removeLast() {
+            const container = document.getElementById('container');
+            const lastChild = container.lastElementChild;
+            if (lastChild && lastChild.tagName === 'P') {
+                container.removeChild(lastChild);
+            }
+        }
+
+        function clearAll() {
+            const container = document.getElementById('container');
+            // Keep the first paragraph
+            while (container.children.length > 1) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        // Form interaction functions
+        function changeBackground() {
+            const color = document.getElementById('colorSelect').value;
+            document.body.style.backgroundColor = color;
+        }
+
+        function resetBackground() {
+            document.body.style.backgroundColor = '';
+        }
+
+        // Event listeners
+        document.getElementById('eventBtn').addEventListener('click', function() {
+            const output = document.getElementById('eventOutput');
+            output.textContent = `Button clicked at ${new Date().toLocaleTimeString()}`;
+        });
+
+        // Additional event examples
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM fully loaded');
+        });
+
+        // Mouse events
+        const eventBtn = document.getElementById('eventBtn');
+        eventBtn.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.1)';
+        });
+
+        eventBtn.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+    </script>
+
+    <p><a href="jsBasics.html">Back to JavaScript Basics</a></p>
+</body>
+</html>

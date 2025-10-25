@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Comments</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .comment-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .comment-example { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .code-display { background: #e9ecef; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+        .hidden-comment { color: #6c757d; font-style: italic; }
+        .visible-comment { background: #fff3cd; padding: 10px; border: 1px solid #ffeaa7; border-radius: 3px; }
+        .comment-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .comment-type { background: #e3f2fd; padding: 15px; border-radius: 5px; border-left: 4px solid #2196f3; }
+    </style>
+</head>
+<body>
+    <h1>HTML Comments</h1>
+
+    <div class="comment-section">
+        <h2>What are HTML Comments?</h2>
+        <p>HTML comments are pieces of code that are ignored by the browser and not displayed on the webpage. They are used to add notes, explanations, or reminders in the code for developers.</p>
+
+        <div class="comment-example">
+            <h3>Basic Comment Syntax</h3>
+            <div class="code-display">
+                <!-- This is an HTML comment -->
+            </div>
+            <p>Comments start with <code><!--</code> and end with <code>--></code></p>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Types of Comments</h2>
+        <div class="comment-types">
+            <div class="comment-type">
+                <h3>Single Line Comments</h3>
+                <p>Comments that span one line</p>
+                <div class="code-display">
+                    <!-- This is a single line comment -->
+                </div>
+            </div>
+
+            <div class="comment-type">
+                <h3>Multi-Line Comments</h3>
+                <p>Comments that span multiple lines</p>
+                <div class="code-display">
+                    <!--<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;This is a multi-line comment<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;that spans several lines<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;for better readability<br>
+                    -->
+                </div>
+            </div>
+
+            <div class="comment-type">
+                <h3>Inline Comments</h3>
+                <p>Comments within code lines</p>
+                <div class="code-display">
+                    <p>Hello<!-- greeting --> World</p>
+                </div>
+            </div>
+
+            <div class="comment-type">
+                <h3>Block Comments</h3>
+                <p>Comments that hide entire code blocks</p>
+                <div class="code-display">
+                    <!--<br>
+                    <div><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;This content is commented out<br>
+                    </div><br>
+                    -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Practical Uses of Comments</h2>
+
+        <div class="comment-example">
+            <h3>Code Documentation</h3>
+            <div class="code-display">
+                <!-- Header section with navigation --><br>
+                <header><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<!-- Logo and site title --><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<h1>My Website</h1><br>
+                </header>
+            </div>
+        </div>
+
+        <div class="comment-example">
+            <h3>Debugging</h3>
+            <div class="code-display">
+                <!-- Temporarily hide navigation for testing --><br>
+                <!-- <nav>...</nav> -->
+            </div>
+        </div>
+
+        <div class="comment-example">
+            <h3>Version Notes</h3>
+            <div class="code-display">
+                <!-- Version 2.1 - Added responsive navigation --><br>
+                <!-- TODO: Add accessibility features -->
+            </div>
+        </div>
+
+        <div class="comment-example">
+            <h3>Section Organization</h3>
+            <div class="code-display">
+                <!-- ====================<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HEADER SECTION<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;================= -->
+            </div>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Comments in Different HTML Areas</h2>
+
+        <h3>In the <head> Section</h3>
+        <div class="comment-example">
+            <div class="code-display">
+                <head><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<!-- Page metadata and stylesheets --><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<meta charset="UTF-8"><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<title>Page Title</title><br>
+                </head>
+            </div>
+        </div>
+
+        <h3>In the <body> Section</h3>
+        <div class="comment-example">
+            <div class="code-display">
+                <body><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<!-- Main page content --><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<header>...</header><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<main>...</main><br>
+                </body>
+            </div>
+        </div>
+
+        <h3>Conditional Comments (IE-specific)</h3>
+        <div class="comment-example">
+            <div class="code-display">
+                <!--[if IE 9]><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<link rel="stylesheet" href="ie9.css"><br>
+                <![endif]-->
+            </div>
+            <p><em>Note: Conditional comments are deprecated but were used for Internet Explorer compatibility.</em></p>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Best Practices</h2>
+        <div class="comment-example">
+            <h3>Do's</h3>
+            <ul>
+                <li>Use comments to explain complex code logic</li>
+                <li>Add comments when fixing bugs to explain the issue</li>
+                <li>Use comments to mark sections of code</li>
+                <li>Keep comments up-to-date with code changes</li>
+                <li>Use consistent comment formatting</li>
+            </ul>
+        </div>
+
+        <div class="comment-example">
+            <h3>Don'ts</h3>
+            <ul>
+                <li>Don't comment obvious code</li>
+                <li>Avoid comments that contradict the code</li>
+                <li>Don't use comments for version control (use Git instead)</li>
+                <li>Avoid overly long comments</li>
+                <li>Don't leave debugging comments in production code</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Comment Visibility</h2>
+        <p>Comments are not visible in the browser, but you can view them in the page source:</p>
+
+        <div class="comment-example">
+            <h3>Hidden Comment</h3>
+            <p>This paragraph is visible. <!-- This comment is hidden --> This text continues normally.</p>
+            <p class="hidden-comment">The comment above is not displayed in the browser.</p>
+        </div>
+
+        <div class="comment-example">
+            <h3>Viewing Comments</h3>
+            <p>To see comments:</p>
+            <ol>
+                <li>Right-click on the page</li>
+                <li>Select "View Page Source" or "Inspect Element"</li>
+                <li>Look for text between <!-- and --></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Advanced Comment Techniques</h2>
+
+        <div class="comment-example">
+            <h3>Commenting Out Code</h3>
+            <div class="code-display">
+                <!-- Temporarily disabled feature<br>
+                <button onclick="alert('Hello!')">Click me</button><br>
+                -->
+            </div>
+            <p>Use this technique to temporarily disable code without deleting it.</p>
+        </div>
+
+        <div class="comment-example">
+            <h3>Comment Markers</h3>
+            <div class="code-display">
+                <!-- BEGIN Navigation Section --><br>
+                <nav>...</nav><br>
+                <!-- END Navigation Section -->
+            </div>
+            <p>Use markers to clearly define sections of code.</p>
+        </div>
+
+        <div class="comment-example">
+            <h3>TODO Comments</h3>
+            <div class="code-display">
+                <!-- TODO: Add form validation --><br>
+                <!-- FIXME: Fix responsive layout --><br>
+                <!-- NOTE: Remember to test on mobile -->
+            </div>
+            <p>Use standard keywords for tasks and notes.</p>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Testing Comments</h2>
+        <p>Try inspecting this page to see the comments in the source code:</p>
+
+        <!-- This is a hidden comment in the HTML source -->
+        <!--
+            This is a multi-line comment
+            that demonstrates how comments
+            can span multiple lines
+        -->
+
+        <div class="visible-comment">
+            <p>This div has a visible background to show it's rendered, but the comments above are hidden.</p>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <h2>Comment Shortcuts</h2>
+        <div class="comment-example">
+            <p>In most code editors:</p>
+            <ul>
+                <li><strong>Ctrl + /</strong> (Windows/Linux) or <strong>Cmd + /</strong> (Mac): Toggle line comment</li>
+                <li><strong>Shift + Alt + A</strong> (Windows/Linux) or <strong>Shift + Option + A</strong> (Mac): Toggle block comment</li>
+            </ul>
+            <p>These shortcuts make adding comments quick and easy!</p>
+        </div>
+    </div>
+</body>
+</html>

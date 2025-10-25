@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .container {
+            border: 2px solid #333;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .flex-item {
+            background-color: #f0f0f0;
+            padding: 20px;
+            margin: 5px;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+
+        /* Basic Flexbox */
+        .basic-flex {
+            display: flex;
+        }
+
+        /* Flex Direction */
+        .flex-row {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .flex-column {
+            display: flex;
+            flex-direction: column;
+            height: 300px;
+        }
+
+        /* Justify Content */
+        .justify-start {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .justify-center {
+            display: flex;
+            justify-content: center;
+        }
+
+        .justify-end {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .justify-space-between {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .justify-space-around {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        /* Align Items */
+        .align-start {
+            display: flex;
+            align-items: flex-start;
+            height: 150px;
+        }
+
+        .align-center {
+            display: flex;
+            align-items: center;
+            height: 150px;
+        }
+
+        .align-end {
+            display: flex;
+            align-items: flex-end;
+            height: 150px;
+        }
+
+        /* Flex Wrap */
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .flex-nowrap {
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+        /* Flex Properties on Items */
+        .item-flex-1 {
+            flex: 1;
+        }
+
+        .item-flex-2 {
+            flex: 2;
+        }
+
+        .item-flex-3 {
+            flex: 3;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Flexbox Layout</h1>
+
+    <h2>Basic Flexbox</h2>
+    <div class="container basic-flex">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+    <h2>Flex Direction: Row</h2>
+    <div class="container flex-row">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+    <h2>Flex Direction: Column</h2>
+    <div class="container flex-column">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+    <h2>Justify Content: Center</h2>
+    <div class="container justify-center">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+    <h2>Justify Content: Space Between</h2>
+    <div class="container justify-space-between">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+    <h2>Align Items: Center</h2>
+    <div class="container align-center">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+    <h2>Flex Wrap</h2>
+    <div class="container flex-wrap" style="width: 300px;">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+        <div class="flex-item">Item 4</div>
+        <div class="flex-item">Item 5</div>
+    </div>
+
+    <h2>Flex Properties on Items</h2>
+    <div class="container basic-flex">
+        <div class="flex-item item-flex-1">Flex 1</div>
+        <div class="flex-item item-flex-2">Flex 2</div>
+        <div class="flex-item item-flex-3">Flex 3</div>
+    </div>
+
+    <p><a href="cssBasics.html">Back to CSS Basics</a></p>
+</body>
+</html>

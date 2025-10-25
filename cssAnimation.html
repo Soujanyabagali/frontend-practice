@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .animation-box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            color: white;
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+            line-height: 100px;
+            border-radius: 10px;
+        }
+
+        /* Keyframe Animation */
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 2s ease-in-out;
+        }
+
+        /* Bounce Animation */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        /* Rotate Animation */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rotate {
+            animation: rotate 3s linear infinite;
+        }
+
+        /* Scale Animation */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        /* Color Change Animation */
+        @keyframes colorChange {
+            0% { background-color: red; }
+            25% { background-color: yellow; }
+            50% { background-color: green; }
+            75% { background-color: blue; }
+            100% { background-color: red; }
+        }
+
+        .color-change {
+            animation: colorChange 4s infinite;
+        }
+
+        /* Multiple Properties Animation */
+        @keyframes complex {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                background-color: #3498db;
+                border-radius: 10px;
+            }
+            25% {
+                transform: translate(100px, 0) rotate(90deg) scale(1.2);
+                background-color: #e74c3c;
+                border-radius: 50%;
+            }
+            50% {
+                transform: translate(100px, 100px) rotate(180deg) scale(0.8);
+                background-color: #f39c12;
+                border-radius: 0;
+            }
+            75% {
+                transform: translate(0, 100px) rotate(270deg) scale(1.1);
+                background-color: #9b59b6;
+                border-radius: 25px;
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(1);
+                background-color: #3498db;
+                border-radius: 10px;
+            }
+        }
+
+        .complex {
+            animation: complex 6s ease-in-out infinite;
+        }
+
+        /* Hover Animation */
+        .hover-animation {
+            transition: all 0.3s ease;
+        }
+
+        .hover-animation:hover {
+            transform: scale(1.5) rotate(45deg);
+            background-color: #e74c3c;
+        }
+
+        /* Animation Delay */
+        .delayed-animation {
+            animation: slideIn 2s ease-in-out 1s both;
+        }
+
+        /* Animation Fill Mode */
+        .fill-mode {
+            animation: slideIn 2s ease-in-out both;
+        }
+
+        /* Control Buttons */
+        .controls {
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Animations</h1>
+
+    <div class="controls">
+        <button onclick="startAnimation('slide-in')">Start Slide In</button>
+        <button onclick="startAnimation('bounce')">Start Bounce</button>
+        <button onclick="startAnimation('rotate')">Start Rotate</button>
+        <button onclick="startAnimation('pulse')">Start Pulse</button>
+        <button onclick="startAnimation('color-change')">Start Color Change</button>
+        <button onclick="startAnimation('complex')">Start Complex</button>
+    </div>
+
+    <h2>Keyframe Animations</h2>
+    <div class="animation-box slide-in">Slide In</div>
+    <div class="animation-box bounce">Bounce</div>
+    <div class="animation-box rotate">Rotate</div>
+    <div class="animation-box pulse">Pulse</div>
+    <div class="animation-box color-change">Color Change</div>
+    <div class="animation-box complex">Complex</div>
+
+    <h2>Hover Animation</h2>
+    <div class="animation-box hover-animation">Hover Me!</div>
+
+    <h2>Animation with Delay</h2>
+    <div class="animation-box delayed-animation">Delayed Start</div>
+
+    <h2>Animation Fill Mode</h2>
+    <div class="animation-box fill-mode">Fill Mode</div>
+
+    <script>
+        function startAnimation(className) {
+            const boxes = document.querySelectorAll('.animation-box');
+            boxes.forEach(box => {
+                box.style.animationPlayState = 'paused';
+                box.classList.remove(className);
+                void box.offsetWidth; // Trigger reflow
+                box.classList.add(className);
+                box.style.animationPlayState = 'running';
+            });
+        }
+    </script>
+
+    <p><a href="cssBasics.html">Back to CSS Basics</a></p>
+</body>
+</html>

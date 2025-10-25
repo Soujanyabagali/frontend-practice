@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Attributes Practice</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .attribute-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .example { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .code-example { background: #e9ecef; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+        .interactive { border: 2px solid #007bff; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .attribute-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .attribute-item { background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 4px solid #ffc107; }
+    </style>
+</head>
+<body>
+    <h1>HTML Attributes Practice</h1>
+
+    <div class="attribute-section">
+        <h2>What are HTML Attributes?</h2>
+        <p>HTML attributes provide additional information about HTML elements. They are always specified in the opening tag and usually come in name/value pairs like: <code>name="value"</code>.</p>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Global Attributes</h2>
+        <p>Global attributes can be used on any HTML element:</p>
+
+        <div class="attribute-list">
+            <div class="attribute-item">
+                <h3>id</h3>
+                <p>Unique identifier for an element</p>
+                <div class="code-example"><div id="header">Header</div></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>class</h3>
+                <p>Specifies one or more class names</p>
+                <div class="code-example"><p class="important note">Text</p></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>style</h3>
+                <p>Inline CSS styling</p>
+                <div class="code-example"><p style="color: red;">Red text</p></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>title</h3>
+                <p>Tooltip text on hover</p>
+                <div class="code-example"><img title="Beautiful landscape" src="..."></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>lang</h3>
+                <p>Language of the element's content</p>
+                <div class="code-example"><html lang="en"></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>contenteditable</h3>
+                <p>Makes content editable</p>
+                <div class="code-example"><p contenteditable="true">Editable text</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Interactive Global Attributes</h2>
+
+        <h3>Content Editable</h3>
+        <div class="interactive">
+            <p><strong>This paragraph is NOT editable:</strong></p>
+            <p contenteditable="false">I am Soujanya. You cannot edit this text.</p>
+
+            <p><strong>This paragraph IS editable:</strong></p>
+            <p contenteditable="true">Try editing this text! Click here and type something.</p>
+        </div>
+
+        <h3>Title Attribute (Tooltip)</h3>
+        <div class="interactive">
+            <p>Hover over <span title="This is a tooltip!">this text</span> to see a tooltip.</p>
+            <img src="https://picsum.photos/100/60" alt="Sample image" title="Hover to see tooltip on image">
+        </div>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Element-Specific Attributes</h2>
+
+        <h3>Anchor (<a>) Attributes</h3>
+        <div class="example">
+            <ul>
+                <li><strong>href:</strong> Destination URL</li>
+                <li><strong>target:</strong> Where to open link (_blank, _self, _parent, _top)</li>
+                <li><strong>download:</strong> Download file instead of navigate</li>
+                <li><strong>rel:</strong> Relationship to linked document</li>
+            </ul>
+            <div class="code-example">
+                <a href="https://example.com" target="_blank" rel="noopener">Link</a>
+            </div>
+        </div>
+
+        <h3>Image (<img>) Attributes</h3>
+        <div class="example">
+            <ul>
+                <li><strong>src:</strong> Image source URL</li>
+                <li><strong>alt:</strong> Alternative text for accessibility</li>
+                <li><strong>width/height:</strong> Image dimensions</li>
+                <li><strong>loading:</strong> Lazy loading (lazy/eager)</li>
+            </ul>
+            <div class="code-example">
+                <img src="image.jpg" alt="Description" width="300" height="200">
+            </div>
+        </div>
+
+        <h3>Form Input Attributes</h3>
+        <div class="example">
+            <ul>
+                <li><strong>type:</strong> Input type (text, email, password, etc.)</li>
+                <li><strong>name:</strong> Field name for form submission</li>
+                <li><strong>value:</strong> Default value</li>
+                <li><strong>placeholder:</strong> Hint text</li>
+                <li><strong>required:</strong> Makes field mandatory</li>
+                <li><strong>disabled:</strong> Disables the input</li>
+            </ul>
+            <div class="code-example">
+                <input type="email" name="email" placeholder="Enter email" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Boolean Attributes</h2>
+        <p>Boolean attributes don't need a value. Their presence means "true", absence means "false":</p>
+
+        <div class="example">
+            <ul>
+                <li><code>disabled</code> - Disables an element</li>
+                <li><code>checked</code> - Checks a checkbox/radio</li>
+                <li><code>selected</code> - Selects an option</li>
+                <li><code>required</code> - Makes input required</li>
+                <li><code>readonly</code> - Makes input read-only</li>
+                <li><code>hidden</code> - Hides an element</li>
+            </ul>
+        </div>
+
+        <h3>Examples</h3>
+        <div class="code-example">
+            <input type="checkbox" checked> <!-- Checked by default --><br>
+            <input type="text" readonly> <!-- Cannot be edited --><br>
+            <div hidden>Hidden content</div> <!-- Not visible -->
+        </div>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Data Attributes</h2>
+        <p>Custom data attributes store extra information:</p>
+
+        <div class="example">
+            <div class="code-example">
+                <button data-action="save" data-user-id="123">Save</button>
+            </div>
+            <p>Data attributes are accessed in JavaScript using <code>element.dataset</code></p>
+        </div>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Accessibility Attributes</h2>
+        <div class="attribute-list">
+            <div class="attribute-item">
+                <h3>aria-label</h3>
+                <p>Provides a label for screen readers</p>
+                <div class="code-example"><button aria-label="Close menu">×</button></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>aria-describedby</h3>
+                <p>Links to descriptive text</p>
+                <div class="code-example"><input aria-describedby="email-help"></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>role</h3>
+                <p>Defines the role of an element</p>
+                <div class="code-example"><div role="navigation">Menu</div></div>
+            </div>
+
+            <div class="attribute-item">
+                <h3>tabindex</h3>
+                <p>Controls keyboard navigation order</p>
+                <div class="code-example"><button tabindex="1">First</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="attribute-section">
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Always use quotes around attribute values</li>
+            <li>Use lowercase for attribute names</li>
+            <li>Include alt text for images</li>
+            <li>Use semantic attributes for accessibility</li>
+            <li>Avoid deprecated attributes</li>
+            <li>Use data attributes for custom information</li>
+        </ul>
+    </div>
+</body>
+</html>

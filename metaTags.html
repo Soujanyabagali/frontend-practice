@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Meta Tags</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .meta-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .meta-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .meta-table th, .meta-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .meta-table th { background-color: #f2f2f2; }
+        .meta-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .code-example { background: #e9ecef; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+        .important { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>HTML Meta Tags</h1>
+
+    <div class="meta-section">
+        <h2>What are Meta Tags?</h2>
+        <p>Meta tags are HTML elements that provide metadata about the HTML document. They are placed in the <head> section and are not visible on the webpage but provide important information to browsers, search engines, and other web services.</p>
+    </div>
+
+    <div class="meta-section">
+        <h2>Essential Meta Tags</h2>
+
+        <table class="meta-table">
+            <tr>
+                <th>Meta Tag</th>
+                <th>Purpose</th>
+                <th>Example</th>
+            </tr>
+            <tr>
+                <td>charset</td>
+                <td>Specifies character encoding</td>
+                <td><meta charset="UTF-8"></td>
+            </tr>
+            <tr>
+                <td>viewport</td>
+                <td>Controls viewport on mobile devices</td>
+                <td><meta name="viewport" content="width=device-width, initial-scale=1.0"></td>
+            </tr>
+            <tr>
+                <td>description</td>
+                <td>Page description for search engines</td>
+                <td><meta name="description" content="Page description"></td>
+            </tr>
+            <tr>
+                <td>keywords</td>
+                <td>Keywords for search engines (less important now)</td>
+                <td><meta name="keywords" content="keyword1, keyword2"></td>
+            </tr>
+            <tr>
+                <td>author</td>
+                <td>Author of the document</td>
+                <td><meta name="author" content="Author Name"></td>
+            </tr>
+            <tr>
+                <td>robots</td>
+                <td>Instructions for search engine crawlers</td>
+                <td><meta name="robots" content="index, follow"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="meta-section">
+        <h2>SEO Meta Tags</h2>
+
+        <h3>Title Tag (not a meta tag but important for SEO)</h3>
+        <div class="code-example">
+            <title>Page Title - Important for SEO</title>
+        </div>
+
+        <h3>Open Graph Meta Tags (for social media)</h3>
+        <div class="code-example">
+            <meta property="og:title" content="Page Title"><br>
+            <meta property="og:description" content="Page description"><br>
+            <meta property="og:image" content="image-url"><br>
+            <meta property="og:url" content="page-url">
+        </div>
+
+        <h3>Twitter Card Meta Tags</h3>
+        <div class="code-example">
+            <meta name="twitter:card" content="summary_large_image"><br>
+            <meta name="twitter:title" content="Page Title"><br>
+            <meta name="twitter:description" content="Page description">
+        </div>
+    </div>
+
+    <div class="meta-section">
+        <h2>Technical Meta Tags</h2>
+
+        <h3>HTTP Refresh</h3>
+        <div class="code-example">
+            <meta http-equiv="refresh" content="30"> <!-- Refresh every 30 seconds -->
+        </div>
+
+        <h3>Content Type</h3>
+        <div class="code-example">
+            <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+        </div>
+
+        <h3>Cache Control</h3>
+        <div class="code-example">
+            <meta http-equiv="cache-control" content="no-cache">
+        </div>
+
+        <h3>X-UA-Compatible</h3>
+        <div class="code-example">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        </div>
+    </div>
+
+    <div class="meta-section">
+        <h2>Mobile-Specific Meta Tags</h2>
+
+        <h3>Viewport Meta Tag</h3>
+        <div class="important">
+            <p>The viewport meta tag is crucial for responsive web design. It controls how the page is displayed on mobile devices.</p>
+        </div>
+        <div class="code-example">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        </div>
+
+        <h3>Apple Touch Icon</h3>
+        <div class="code-example">
+            <link rel="apple-touch-icon" href="icon.png">
+        </div>
+
+        <h3>Theme Color</h3>
+        <div class="code-example">
+            <meta name="theme-color" content="#007bff">
+        </div>
+    </div>
+
+    <div class="meta-section">
+        <h2>Complete Head Section Example</h2>
+        <div class="code-example">
+            <!DOCTYPE html><br>
+            <html lang="en"><br>
+            <head><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta charset="UTF-8"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta name="viewport" content="width=device-width, initial-scale=1.0"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<title>Page Title</title><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta name="description" content="Page description for search engines"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta name="keywords" content="keyword1, keyword2, keyword3"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta name="author" content="Author Name"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta property="og:title" content="Page Title"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta property="og:description" content="Page description"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<meta property="og:image" content="image-url"><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<link rel="stylesheet" href="styles.css"><br>
+            </head>
+        </div>
+    </div>
+
+    <div class="meta-section">
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Always include charset and viewport meta tags</li>
+            <li>Write descriptive title and description tags for SEO</li>
+            <li>Use Open Graph tags for better social media sharing</li>
+            <li>Keep meta descriptions under 160 characters</li>
+            <li>Use relevant keywords but don't keyword stuff</li>
+            <li>Test your meta tags with tools like Facebook's debugger</li>
+        </ul>
+    </div>
+
+    <div class="meta-section">
+        <h2>Common Mistakes to Avoid</h2>
+        <div class="important">
+            <h3>Don't:</h3>
+            <ul>
+                <li>Forget the viewport meta tag (breaks mobile display)</li>
+                <li>Use generic descriptions like "Welcome to our website"</li>
+                <li>Stuff keywords in meta tags (can hurt SEO)</li>
+                <li>Use duplicate meta descriptions across pages</li>
+                <li>Put meta tags in the body section</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

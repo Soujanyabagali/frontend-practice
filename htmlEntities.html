@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Entities</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .entity-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .entity-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .entity-table th, .entity-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .entity-table th { background-color: #f2f2f2; }
+        .entity-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .entity-example { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .code-display { background: #e9ecef; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>HTML Entities</h1>
+
+    <div class="entity-section">
+        <h2>What are HTML Entities?</h2>
+        <p>HTML entities are special codes used to display characters that have special meaning in HTML or characters that are difficult to type on a keyboard. They start with an ampersand (&) and end with a semicolon (;).</p>
+
+        <div class="entity-example">
+            <h3>Why Use Entities?</h3>
+            <ul>
+                <li>To display reserved HTML characters: <, >, &amp;</li>
+                <li>To show special symbols: ©, ®, ™</li>
+                <li>To display international characters: é, ñ, ü</li>
+                <li>To create spaces and breaks: &nbsp;, <br></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entity-section">
+        <h2>Reserved Characters</h2>
+        <p>These characters have special meaning in HTML and must be encoded:</p>
+
+        <table class="entity-table">
+            <tr>
+                <th>Character</th>
+                <th>Entity Name</th>
+                <th>Entity Number</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><</td>
+                <td>&amp;lt;</td>
+                <td>&amp;#60;</td>
+                <td>Less than sign</td>
+            </tr>
+            <tr>
+                <td>></td>
+                <td>&amp;gt;</td>
+                <td>&amp;#62;</td>
+                <td>Greater than sign</td>
+            </tr>
+            <tr>
+                <td>&amp;</td>
+                <td>&amp;amp;</td>
+                <td>&amp;#38;</td>
+                <td>Ampersand</td>
+            </tr>
+            <tr>
+                <td>"</td>
+                <td>&amp;quot;</td>
+                <td>&amp;#34;</td>
+                <td>Double quotation mark</td>
+            </tr>
+            <tr>
+                <td>&apos;</td>
+                <td>&amp;apos;</td>
+                <td>&amp;#39;</td>
+                <td>Apostrophe/Single quote</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="entity-section">
+        <h2>Common Symbols</h2>
+
+        <table class="entity-table">
+            <tr>
+                <th>Symbol</th>
+                <th>Entity Name</th>
+                <th>Entity Number</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>©</td>
+                <td>&amp;copy;</td>
+                <td>&amp;#169;</td>
+                <td>Copyright</td>
+            </tr>
+            <tr>
+                <td>®</td>
+                <td>&amp;reg;</td>
+                <td>&amp;#174;</td>
+                <td>Registered trademark</td>
+            </tr>
+            <tr>
+                <td>™</td>
+                <td>&amp;trade;</td>
+                <td>&amp;#8482;</td>
+                <td>Trademark</td>
+            </tr>
+            <tr>
+                <td>€</td>
+                <td>&amp;euro;</td>
+                <td>&amp;#8364;</td>
+                <td>Euro</td>
+            </tr>
+            <tr>
+                <td>£</td>
+                <td>&amp;pound;</td>
+                <td>&amp;#163;</td>
+                <td>Pound</td>
+            </tr>
+            <tr>
+                <td>¥</td>
+                <td>&amp;yen;</td>
+                <td>&amp;#165;</td>
+                <td>Yen</td>
+            </tr>
+            <tr>
+                <td>¢</td>
+                <td>&amp;cent;</td>
+                <td>&amp;#162;</td>
+                <td>Cent</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="entity-section">
+        <h2>Spaces and Breaks</h2>
+
+        <table class="entity-table">
+            <tr>
+                <th>Entity</th>
+                <th>Description</th>
+                <th>Example</th>
+            </tr>
+            <tr>
+                <td>&amp;nbsp;</td>
+                <td>Non-breaking space</td>
+                <td>Word1&amp;nbsp;&amp;nbsp;&amp;nbsp;Word2</td>
+            </tr>
+            <tr>
+                <td>&amp;ensp;</td>
+                <td>En space (half em)</td>
+                <td>Word1&amp;ensp;Word2</td>
+            </tr>
+            <tr>
+                <td>&amp;emsp;</td>
+                <td>Em space</td>
+                <td>Word1&amp;emsp;Word2</td>
+            </tr>
+            <tr>
+                <td>&amp;thinsp;</td>
+                <td>Thin space</td>
+                <td>Word1&amp;thinsp;Word2</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="entity-section">
+        <h2>Mathematical Symbols</h2>
+
+        <table class="entity-table">
+            <tr>
+                <th>Symbol</th>
+                <th>Entity</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>×</td>
+                <td>&amp;times;</td>
+                <td>Multiplication sign</td>
+            </tr>
+            <tr>
+                <td>÷</td>
+                <td>&amp;divide;</td>
+                <td>Division sign</td>
+            </tr>
+            <tr>
+                <td>±</td>
+                <td>&amp;plusmn;</td>
+                <td>Plus-minus sign</td>
+            </tr>
+            <tr>
+                <td>°</td>
+                <td>&amp;deg;</td>
+                <td>Degree sign</td>
+            </tr>
+            <tr>
+                <td>½</td>
+                <td>&amp;frac12;</td>
+                <td>One half</td>
+            </tr>
+            <tr>
+                <td>¼</td>
+                <td>&amp;frac14;</td>
+                <td>One quarter</td>
+            </tr>
+            <tr>
+                <td>¾</td>
+                <td>&amp;frac34;</td>
+                <td>Three quarters</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="entity-section">
+        <h2>Arrows and Shapes</h2>
+
+        <table class="entity-table">
+            <tr>
+                <th>Symbol</th>
+                <th>Entity</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>←</td>
+                <td>&amp;larr;</td>
+                <td>Left arrow</td>
+            </tr>
+            <tr>
+                <td>→</td>
+                <td>&amp;rarr;</td>
+                <td>Right arrow</td>
+            </tr>
+            <tr>
+                <td>↑</td>
+                <td>&amp;uarr;</td>
+                <td>Up arrow</td>
+            </tr>
+            <tr>
+                <td>↓</td>
+                <td>&amp;darr;</td>
+                <td>Down arrow</td>
+            </tr>
+            <tr>
+                <td>♦</td>
+                <td>&amp;diams;</td>
+                <td>Diamond</td>
+            </tr>
+            <tr>
+                <td>♠</td>
+                <td>&amp;spades;</td>
+                <td>Spade</td>
+            </tr>
+            <tr>
+                <td>♣</td>
+                <td>&amp;clubs;</td>
+                <td>Club</td>
+            </tr>
+            <tr>
+                <td>♥</td>
+                <td>&amp;hearts;</td>
+                <td>Heart</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="entity-section">
+        <h2>Practical Examples</h2>
+
+        <div class="entity-example">
+            <h3>Writing HTML Code in Text</h3>
+            <p>To display HTML tags in your content, use entities:</p>
+            <div class="code-display">
+                Use &amp;lt;p&amp;gt; to start a paragraph and &amp;lt;/p&amp;gt; to end it.
+            </div>
+            <p><strong>Result:</strong> Use <p> to start a paragraph and </p> to end it.</p>
+        </div>
+
+        <div class="entity-example">
+            <h3>Copyright Notice</h3>
+            <div class="code-display">
+                &amp;copy; 2024 My Company. All rights reserved.
+            </div>
+            <p><strong>Result:</strong> © 2024 My Company. All rights reserved.</p>
+        </div>
+
+        <div class="entity-example">
+            <h3>Mathematical Expression</h3>
+            <div class="code-display">
+                The formula is: x&amp;sup2; + y&amp;sup2; = z&amp;sup2;
+            </div>
+            <p><strong>Result:</strong> The formula is: x² + y² = z²</p>
+        </div>
+
+        <div class="entity-example">
+            <h3>Price Display</h3>
+            <div class="code-display">
+                Price: &amp;euro;99.99 &amp;pound;79.99 &amp;yen;12000
+            </div>
+            <p><strong>Result:</strong> Price: €99.99 £79.99 ¥12000</p>
+        </div>
+    </div>
+
+    <div class="entity-section">
+        <h2>Best Practices</h2>
+        <div class="warning">
+            <h3>Important Notes</h3>
+            <ul>
+                <li>Always include the semicolon (;) at the end of entities</li>
+                <li>Entity names are case-sensitive (&amp;copy; not &amp;COPY;)</li>
+                <li>Use entity numbers if entity names don't work</li>
+                <li>Not all entities work in all browsers</li>
+                <li>For modern web development, consider using Unicode characters directly when possible</li>
+            </ul>
+        </div>
+
+        <div class="entity-example">
+            <h3>When to Use Entities</h3>
+            <ul>
+                <li>When displaying HTML/XML code examples</li>
+                <li>When using special characters in attribute values</li>
+                <li>When your text editor doesn't support Unicode</li>
+                <li>When you need guaranteed cross-browser compatibility</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entity-section">
+        <h2>Testing Area</h2>
+        <p>Try editing the text below to practice using HTML entities:</p>
+        <div contenteditable="true" style="border: 1px solid #007bff; padding: 15px; min-height: 100px; border-radius: 5px;">
+            Click here to edit. Try typing: &amp;lt;hello&amp;gt; &amp;copy;2024 &amp;euro;50 &amp;hearts;
+        </div>
+    </div>
+</body>
+</html>

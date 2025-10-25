@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Lists Practice</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .list-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        ol, ul { margin-left: 20px; }
+        li { margin: 8px 0; }
+        .nested-list { margin-left: 30px; }
+        dt { font-weight: bold; margin-top: 15px; }
+        dd { margin-left: 20px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>HTML Lists Practice</h1>
+
+    <div class="list-section">
+        <h2>Ordered Lists (<ol>)</h2>
+        <p>Ordered lists use numbers or letters to sequence items:</p>
+
+        <h3>Fruits (Default numbering)</h3>
+        <ol>
+            <li>Mango</li>
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Orange</li>
+        </ol>
+
+        <h3>Steps to prepare Maggi</h3>
+        <ol>
+            <li>On the Stove</li>
+            <li>Pour water into the pan</li>
+            <li>Wait for water to boil</li>
+            <li>Add Maggi and masala</li>
+            <li>Stir for 2 minutes</li>
+            <li>Serve</li>
+        </ol>
+
+        <h3>Types of Numbering</h3>
+        <p>Numbers (1, 2, 3...):</p>
+        <ol type="1">
+            <li>First item</li>
+            <li>Second item</li>
+        </ol>
+
+        <p>Uppercase letters (A, B, C...):</p>
+        <ol type="A">
+            <li>First item</li>
+            <li>Second item</li>
+        </ol>
+
+        <p>Lowercase letters (a, b, c...):</p>
+        <ol type="a">
+            <li>First item</li>
+            <li>Second item</li>
+        </ol>
+
+        <p>Roman numerals (I, II, III...):</p>
+        <ol type="I">
+            <li>First item</li>
+            <li>Second item</li>
+        </ol>
+    </div>
+
+    <div class="list-section">
+        <h2>Unordered Lists (<ul>)</h2>
+        <p>Unordered lists use bullets or other markers:</p>
+
+        <h3>Items to keep for trip</h3>
+        <ul>
+            <li>Passport</li>
+            <li>Toothbrush</li>
+            <li>Charger</li>
+            <li>Clothes</li>
+            <li>Money</li>
+        </ul>
+
+        <h3>Types of Bullets</h3>
+        <p>Disc (default):</p>
+        <ul style="list-style-type: disc;">
+            <li>Item 1</li>
+            <li>Item 2</li>
+        </ul>
+
+        <p>Circle:</p>
+        <ul style="list-style-type: circle;">
+            <li>Item 1</li>
+            <li>Item 2</li>
+        </ul>
+
+        <p>Square:</p>
+        <ul style="list-style-type: square;">
+            <li>Item 1</li>
+            <li>Item 2</li>
+        </ul>
+
+        <p>None:</p>
+        <ul style="list-style-type: none;">
+            <li>Item 1</li>
+            <li>Item 2</li>
+        </ul>
+    </div>
+
+    <div class="list-section">
+        <h2>Description Lists (<dl>)</h2>
+        <p>Description lists define terms and their descriptions:</p>
+
+        <dl>
+            <dt>HTML</dt>
+            <dd>Hypertext Markup Language - the standard markup language for creating web pages</dd>
+
+            <dt>CSS</dt>
+            <dd>Cascading Style Sheets - a style sheet language used for describing the presentation of a document</dd>
+
+            <dt>JavaScript</dt>
+            <dd>A programming language that enables interactive web pages and is an essential part of web applications</dd>
+
+            <dt>API</dt>
+            <dd>Application Programming Interface - a set of rules and protocols for accessing a web-based software application</dd>
+        </dl>
+    </div>
+
+    <div class="list-section">
+        <h2>Nested Lists</h2>
+        <p>Lists can be nested inside other lists:</p>
+
+        <h3>Academic Subjects</h3>
+        <ul>
+            <li>Mathematics
+                <ul class="nested-list">
+                    <li>Algebra</li>
+                    <li>Geometry</li>
+                    <li>Calculus</li>
+                </ul>
+            </li>
+            <li>Science
+                <ul class="nested-list">
+                    <li>Physics</li>
+                    <li>Biology</li>
+                    <li>Chemistry</li>
+                </ul>
+            </li>
+            <li>Languages
+                <ul class="nested-list">
+                    <li>English</li>
+                    <li>Spanish</li>
+                    <li>French</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Mixed Nested Lists</h3>
+        <ol>
+            <li>Web Development
+                <ul class="nested-list">
+                    <li>Frontend
+                        <ol type="a" class="nested-list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ol>
+                    </li>
+                    <li>Backend
+                        <ol type="a" class="nested-list">
+                            <li>Node.js</li>
+                            <li>Python</li>
+                            <li>PHP</li>
+                        </ol>
+                    </li>
+                </ul>
+            </li>
+            <li>Mobile Development
+                <ul class="nested-list">
+                    <li>iOS</li>
+                    <li>Android</li>
+                    <li>React Native</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="list-section">
+        <h2>List Attributes</h2>
+        <ul>
+            <li><strong>start:</strong> Specifies starting number for ordered lists</li>
+            <li><strong>type:</strong> Specifies marker type (1, A, a, I, i for OL; disc, circle, square, none for UL)</li>
+            <li><strong>reversed:</strong> Reverses numbering in ordered lists</li>
+        </ul>
+
+        <h3>Example with start attribute</h3>
+        <ol start="5">
+            <li>Fifth item</li>
+            <li>Sixth item</li>
+            <li>Seventh item</li>
+        </ol>
+
+        <h3>Example with reversed attribute</h3>
+        <ol reversed>
+            <li>Third item</li>
+            <li>Second item</li>
+            <li>First item</li>
+        </ol>
+    </div>
+</body>
+</html>

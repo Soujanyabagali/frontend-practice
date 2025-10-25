@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors</title>
+    <style>
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Element Selector */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Class Selector */
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+        }
+
+        /* ID Selector */
+        #unique {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Descendant Selector */
+        .container p {
+            color: blue;
+        }
+
+        /* Child Selector */
+        .container > p {
+            border: 1px solid green;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        /* Adjacent Sibling Selector */
+        h2 + p {
+            font-style: italic;
+        }
+
+        /* General Sibling Selector */
+        h2 ~ p {
+            text-decoration: underline;
+        }
+
+        /* Attribute Selector */
+        input[type="text"] {
+            border: 2px solid orange;
+            padding: 5px;
+        }
+
+        /* Pseudo-class Selector */
+        a:hover {
+            color: purple;
+        }
+
+        li:first-child {
+            font-weight: bold;
+        }
+
+        li:last-child {
+            color: green;
+        }
+
+        /* Pseudo-element Selector */
+        p::first-letter {
+            font-size: 1.5em;
+            color: red;
+        }
+
+        p::before {
+            content: "→ ";
+            color: blue;
+        }
+
+        p::after {
+            content: " ←";
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Selectors</h1>
+
+    <h2>Element Selector</h2>
+    <p>This paragraph is styled using an element selector.</p>
+
+    <h2>Class Selector</h2>
+    <p class="highlight">This paragraph has a class and is highlighted.</p>
+
+    <h2>ID Selector</h2>
+    <p id="unique">This paragraph has a unique ID.</p>
+
+    <div class="container">
+        <h2>Descendant and Child Selectors</h2>
+        <p>This is a direct child of container.</p>
+        <div>
+            <p>This is a descendant but not direct child.</p>
+        </div>
+    </div>
+
+    <h2>Adjacent and General Sibling Selectors</h2>
+    <p>This paragraph follows h2 (adjacent sibling).</p>
+    <p>This is another paragraph after h2 (general sibling).</p>
+
+    <h2>Attribute Selector</h2>
+    <input type="text" placeholder="Text input with attribute selector">
+
+    <h2>Pseudo-classes and Pseudo-elements</h2>
+    <a href="#">Hover over this link</a>
+    <ul>
+        <li>First list item</li>
+        <li>Second list item</li>
+        <li>Last list item</li>
+    </ul>
+    <p>This paragraph demonstrates pseudo-elements.</p>
+
+    <p><a href="cssBasics.html">Back to CSS Basics</a></p>
+</body>
+</html>
